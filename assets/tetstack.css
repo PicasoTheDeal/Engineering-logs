@@ -103,12 +103,7 @@ img{display:block;max-width:100%}
 .sig-mark{--src:url(/assets/sig-mark.png);aspect-ratio:617/200}
 .face{display:block;width:100%;aspect-ratio:671/900;background:var(--fg);-webkit-mask:url(/assets/face-ink.png) center/contain no-repeat;mask:url(/assets/face-ink.png) center/contain no-repeat}
 .fo{position:relative;display:inline-block;width:.76em;height:.76em;margin:0 .02em;border-radius:50%;border:.15em solid var(--fg);background:var(--bg);overflow:hidden}
-/* the face sits still inside the O; only the pupils follow the pointer */
-.fo-face{position:absolute;left:-46%;top:-56.67%;width:150%;aspect-ratio:671/900}
-.fo-face::before{content:"";position:absolute;inset:0;background:var(--fg);-webkit-mask:url(/assets/face-noeyes.png) 0 0/100% 100% no-repeat;mask:url(/assets/face-noeyes.png) 0 0/100% 100% no-repeat}
-.eye{position:absolute;background:var(--fg);border-radius:50% 45% 55% 50%;translate:calc(-50% + var(--ex,0px)) calc(-50% + var(--ey,0px));transition:translate .14s linear}
-.eye.l{left:60.6%;top:47.3%;width:7.4%;height:6%}
-.eye.r{left:90.1%;top:45.4%;width:6.9%;height:4.8%}
+.fo::after{content:"";position:absolute;inset:0;background:var(--fg);-webkit-mask:url(/assets/face-ink.png) 92% 56%/150% auto no-repeat;mask:url(/assets/face-ink.png) 92% 56%/150% auto no-repeat}
 
 /* desk + sheet */
 .ticker{height:38px;overflow:hidden;display:flex;align-items:center;color:#efeadf;font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.02em;white-space:pre;-webkit-font-smoothing:subpixel-antialiased}
