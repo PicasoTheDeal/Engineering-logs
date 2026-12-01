@@ -10,7 +10,7 @@ Live at **https://logs.tetstack.dev** · part of [tetstack.dev](https://tetstack
 | Path | Access | What it does |
 | :--- | :--- | :--- |
 | `/` | Public | Runtime dashboard. Reads `posts.json`, renders the stream, tags, sidebar. |
-| `/post.html?id=node-id` | Public | Node reader. Parses the id, renders markdown, builds TOC + progress. |
+| `/post?id=node-id` | Public | Node reader. Parses the id, renders markdown, builds TOC + progress. |
 | `/admin/` | Restrictive | Publish console. Compose → validate key → commit. |
 | `/admin/delete.html` | Restrictive | Purge console. Kill a node, prune the manifest. |
 
@@ -65,6 +65,6 @@ Purge: http://localhost:8788/admin/delete.html
 
 ## Stack
 
-Vanilla HTML/CSS/JS, marked for markdown, one Pages Function, Git as
-storage,  self-hosted fonts and the shared Tetstack theme in `assets/` (same look as tetstack.dev, light/dark toggle in the top bar).
+Vanilla HTML/CSS/JS, marked for markdown (self-hosted + pinned in `assets/vendor/`), one Pages Function, Git as
+storage,  self-hosted fonts and the shared Tetstack theme in `assets/` (same printed-sheet look as tetstack.dev, paper/ink toggle in the top bar).
 text.

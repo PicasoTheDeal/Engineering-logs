@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0c1118">
+<meta name="theme-color" content="#111111">
 <title>Tetstack — Log</title>
 <meta name="description" content="Engineering log from Tetstack.">
-<link rel="canonical" href="https://logs.tetstack.dev/post.html">
+<link rel="canonical" href="https://logs.tetstack.dev/post">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tetstack — Engineering logs">
 <meta property="og:title" content="Tetstack — Log">
 <meta property="og:description" content="Engineering log from Tetstack.">
-<meta property="og:url" content="https://logs.tetstack.dev/post.html">
+<meta property="og:url" content="https://logs.tetstack.dev/post">
 <meta property="og:image" content="https://logs.tetstack.dev/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,103 +20,132 @@
 <meta name="twitter:description" content="Engineering log from Tetstack.">
 <meta name="twitter:image" content="https://logs.tetstack.dev/assets/og.jpg">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/gochi-hand-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{if(localStorage.getItem('tetstack-theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
-<link rel="stylesheet" href="/assets/tetstack.css">
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>try{if(localStorage.getItem('tetstack-theme')!=='dark')document.documentElement.classList.add('light')}catch(e){document.documentElement.classList.add('light')}</script>
+<link rel="stylesheet" href="/assets/tetstack.css?v=5">
+<!-- marked is self-hosted and pinned: the unpinned CDN path (marked/marked.min.js) stopped existing in marked v16 -->
+<script src="/assets/vendor/marked.umd.js?v=18.2.1"></script>
 <style>
-.read-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:95;background:transparent}
+.read-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:95;background:transparent}
 .read-progress-fill{height:100%;width:0;background:var(--acc)}
-.post-wrap{padding-top:calc(110px + 4vh)}
-.back{display:inline-flex;gap:8px;font-size:13.5px;color:var(--fg-2);margin-bottom:clamp(30px,4vw,48px);transition:color .3s,gap .3s}
-.back:hover{color:var(--fg);gap:12px}
-.log-head{max-width:980px;margin-bottom:clamp(44px,6vw,80px)}
-.log-title{font-family:var(--serif);font-weight:300;font-size:clamp(34px,5vw,74px);line-height:1.02;letter-spacing:-.035em;font-variation-settings:'opsz' 96}
-.log-title em{font-style:normal;color:var(--acc)}
-.log-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:22px;font-size:13.5px;color:var(--fg-2)}
-.log-meta .d{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-3)}
+.post-wrap{padding-top:clamp(40px,6vw,80px)}
+.back{display:inline-flex;align-items:center;gap:8px;margin-bottom:clamp(30px,4vw,48px)}
+.back span{transition:transform .3s var(--ease)}
+.back:hover span{transform:translateX(-4px)}
+.log-head{position:relative;max-width:1060px;margin-bottom:clamp(44px,6vw,80px)}
+.log-path{display:flex;align-items:center;gap:10px}
+.log-path svg{width:14px;height:14px}
+.log-title{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.8vw,92px);line-height:1.02;letter-spacing:-.01em;margin-top:18px}
+.log-title em{font-style:italic}
+.log-title em{font-family:var(--scrawl);font-weight:700;font-size:1.06em;text-decoration:underline wavy currentColor;text-decoration-thickness:.035em;text-underline-offset:.16em;text-decoration-skip-ink:none}
+.log-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:26px;padding-top:16px;border-top:1.5px solid var(--fg)}
+.log-meta .d{font-family:var(--mono);font-size:12px;color:var(--fg-2)}
+.log-meta .by{display:flex;align-items:center;gap:8px;font-family:var(--scrawl);font-style:normal;font-weight:700;font-size:19px;color:var(--fg-2)}
+.log-meta .by .face{width:30px}
 .log-tags{display:flex;flex-wrap:wrap;gap:5px}
-.log-tag{font-size:11.5px;color:var(--fg-3);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
-.log-tag.primary{color:var(--acc);border-color:rgba(228,165,58,.4)}
-html.light .log-tag.primary{border-color:rgba(181,73,27,.4)}
+.log-tag{font-family:var(--mono);font-size:11px;color:var(--fg-2);border:1.5px solid var(--line-2);border-radius:999px;padding:2px 9px 3px}
+.log-tag.primary{color:var(--fg);border-color:var(--fg)}
+.content-grid>article{min-width:0}
 .content-grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:clamp(36px,6vw,90px);align-items:start}
-#post-content{font-size:18px;line-height:1.65;color:var(--fg-2);max-width:70ch;overflow-wrap:break-word}
+#post-content{font-size:18.5px;line-height:1.68;color:var(--fg-2);max-width:70ch;overflow-wrap:break-word}
 #post-content > *:first-child{margin-top:0}
-#post-content h1,#post-content h2,#post-content h3,#post-content h4{font-family:var(--serif);font-weight:500;letter-spacing:-.025em;line-height:1.15;color:var(--fg);margin:52px 0 16px;scroll-margin-top:110px}
-#post-content h1{font-size:clamp(26px,2.6vw,36px);font-weight:400}
-#post-content h2{font-size:clamp(22px,2.1vw,29px)}
-#post-content h3{font-size:19px}
-#post-content h4{font-size:16px}
+#post-content h1,#post-content h2,#post-content h3,#post-content h4{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.05;color:var(--fg);margin:56px 0 16px;scroll-margin-top:90px}
+#post-content h1{font-size:clamp(34px,3.4vw,46px)}
+#post-content h2{font-size:clamp(30px,2.8vw,40px)}
+#post-content h3{font-family:var(--scrawl);font-weight:700;font-size:30px}
+#post-content h4{font-family:var(--display);font-weight:600;font-size:14px;letter-spacing:-.01em;text-transform:uppercase}
 #post-content p{margin:0 0 22px}
-#post-content a{color:var(--fg);border-bottom:1px solid var(--line-2);transition:border-color .3s}
-#post-content a:hover{border-color:var(--acc)}
+#post-content a{color:var(--fg);border-bottom:1.5px solid var(--line-2);transition:border-color .3s,background .3s}
+#post-content a:hover{border-color:var(--fg);background:var(--acc);color:var(--on-acc)}
 #post-content strong{color:var(--fg);font-weight:600}
 #post-content em{color:var(--fg)}
 #post-content ul,#post-content ol{margin:0 0 22px;padding-left:22px}
 #post-content li{margin-bottom:8px;padding-left:4px}
-#post-content li::marker{color:var(--acc)}
-#post-content blockquote{margin:0 0 26px;padding:4px 0 4px 22px;border-left:2px solid var(--acc);color:var(--fg)}
+#post-content ul li::marker{content:"✱  ";color:var(--fg);font-size:.8em}
+#post-content ol li::marker{font-family:var(--mono);font-size:.8em;color:var(--fg)}
+#post-content blockquote{position:relative;margin:0 0 28px;padding:6px 0 6px 24px;border-left:4px solid var(--fg);font-family:var(--serif);font-size:1.3em;line-height:1.3;color:var(--fg)}
 #post-content blockquote p:last-child{margin-bottom:0}
-#post-content code{font-family:var(--mono);font-size:.82em;color:var(--fg);background:var(--ghost);border-radius:4px;padding:2px 6px;word-break:break-word}
-#post-content pre{margin:0 0 28px;padding:20px 22px;border-radius:10px;background:#090b0e;border:1px solid var(--line);overflow-x:auto;scrollbar-width:thin;line-height:1.65}
-html.light #post-content pre{background:#121a26}
-#post-content pre code{font-size:13.5px;color:#e9e2d3;background:none;padding:0;word-break:normal}
-#post-content hr{border:0;height:1px;background:var(--line);margin:44px 0}
-#post-content img{max-width:100%;height:auto;border-radius:8px}
+#post-content code{font-family:var(--mono);font-size:.8em;color:var(--fg);background:var(--ghost);border:1px solid var(--line);border-radius:4px;padding:1px 6px;word-break:break-word}
+#post-content pre{position:relative;margin:0 0 30px;padding:22px 22px;border-radius:8px;background:#0b0b0a;border:1.5px solid var(--fg);overflow-x:auto;scrollbar-width:thin;line-height:1.65}
+#post-content pre code{font-size:13.5px;color:#efeadf;background:none;border:0;padding:0;word-break:normal}
+#post-content hr{border:0;height:24px;margin:44px 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24'%3E%3Cpath d='M2 12 Q 12 2 22 12 T 42 12 T 62 12 T 82 12 T 102 12 T 118 12' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") left center/120px 24px no-repeat}
+#post-content img{max-width:100%;height:auto;border-radius:6px;border:1.5px solid var(--fg)}
 #post-content table{width:100%;border-collapse:collapse;margin:0 0 28px;font-size:14px;display:block;overflow-x:auto}
-#post-content th,#post-content td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-#post-content th{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-3)}
+#post-content th,#post-content td{padding:10px 12px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
+#post-content th{font-family:var(--mono);font-weight:400;font-size:11.5px;color:var(--fg);border-bottom:1.5px solid var(--fg)}
 #post-content .fatal{color:var(--red);font-size:15px}
 .post-side{position:sticky;top:96px;display:flex;flex-direction:column;gap:30px}
-.read-row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--fg-2)}
-.read-row b{font-family:var(--serif);font-weight:300;font-size:30px;letter-spacing:-.03em;color:var(--fg)}
-.read-bar{height:1px;margin-top:10px;background:var(--line);overflow:hidden}
+.read-row{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--scrawl);font-style:normal;font-weight:700;font-size:20px;color:var(--fg-2)}
+.read-row b{font-family:var(--display);font-style:normal;font-weight:600;font-size:34px;letter-spacing:-.05em;color:var(--fg)}
+.read-bar{height:6px;margin-top:10px;border:1.5px solid var(--fg);border-radius:999px;overflow:hidden}
 .read-bar i{display:block;height:100%;width:0;background:var(--acc)}
-.toc-list{list-style:none;display:flex;flex-direction:column;margin-top:14px}
-.toc-item{display:block;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.4;color:var(--fg-2);transition:color .25s,padding .25s}
-.toc-list li:last-child .toc-item{border-bottom:0}
-.toc-item:hover,.toc-item.on{color:var(--fg);padding-left:6px}
-.toc-item.on{box-shadow:inset 2px 0 0 var(--acc)}
+.toc .it{font-size:20px;color:var(--fg-2)}
+.toc-list{list-style:none;display:flex;flex-direction:column;margin-top:10px;border-top:1.5px solid var(--fg)}
+.toc-item{position:relative;display:block;padding:8px 0;border-bottom:1px solid var(--line-2);font-size:13.5px;line-height:1.4;color:var(--fg-2);transition:color .25s,padding .3s var(--ease)}
+.toc-item:hover,.toc-item.on{color:var(--fg);padding-left:16px}
+.toc-item::before{content:"✱";position:absolute;left:0;opacity:0;transition:opacity .25s}
+.toc-item.on::before{opacity:1}
 .toc-item.is-sub{padding-left:14px;font-size:12.5px;color:var(--fg-3)}
-.toc-item.is-sub:hover,.toc-item.is-sub.on{padding-left:20px}
+.toc-item.is-sub:hover,.toc-item.is-sub.on{padding-left:28px}
+.toc-item.is-sub::before{left:12px}
 .side-empty{font-size:13px;color:var(--fg-3);padding-top:8px}
-@media (max-width:1000px){.content-grid{grid-template-columns:1fr}.post-side{position:static;order:-1;gap:18px}.toc{display:none}}
+.sign{display:flex;align-items:flex-end;gap:14px;margin-top:56px;padding-top:22px;border-top:1.5px solid var(--fg);max-width:70ch}
+.sign .face{width:72px;flex:none}
+.sign .sig{display:block;width:150px;aspect-ratio:617/200;background:var(--fg);-webkit-mask:url(/assets/sig-mark.png) left center/contain no-repeat;mask:url(/assets/sig-mark.png) left center/contain no-repeat}
+.sign .mono{display:block;margin-top:6px}
+@media (max-width:1000px){.content-grid{grid-template-columns:minmax(0,1fr)}.post-side{position:static;order:-1;gap:18px}.toc{display:none}}
 @media (max-width:640px){#post-content{font-size:17px}}
 </style>
 </head>
 <body>
-<div id="grain" aria-hidden="true"></div>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="boil" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence id="boil-n" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter>
+    <symbol id="g-star" viewBox="0 0 100 100"><path d="M50.0 0.0 L59.2 27.8 L85.4 14.6 L72.2 40.8 L100.0 50.0 L72.2 59.2 L85.4 85.4 L59.2 72.2 L50.0 100.0 L40.8 72.2 L14.6 85.4 L27.8 59.2 L0.0 50.0 L27.8 40.8 L14.6 14.6 L40.8 27.8Z"/></symbol>
+    <symbol id="g-spark" viewBox="0 0 40 40"><path d="M20 0C21 13 27 19 40 20 27 21 21 27 20 40 19 27 13 21 0 20 13 19 19 13 20 0Z"/></symbol>
+  </defs>
+</svg>
 <div class="read-progress" aria-hidden="true"><div class="read-progress-fill" id="read-fill"></div></div>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track">
+  <span>run sudo rm -rf /*<b>✱</b>:(){ :|:&amp; };:<b>✱</b>to see the magic<b>✱</b>run sudo rm -rf /*<b>✱</b>:(){ :|:&amp; };:<b>✱</b>to see the magic<b>✱</b>run sudo rm -rf /*<b>✱</b>:(){ :|:&amp; };:<b>✱</b>to see the magic<b>✱</b>run sudo rm -rf /*<b>✱</b>:(){ :|:&amp; };:<b>✱</b>to see the magic<b>✱</b></span>
+  <span>run sudo rm -rf /*<b>✱</b>:(){ :|:&amp; };:<b>✱</b>to see the magic<b>✱</b>run sudo rm -rf /*<b>✱</b>:(){ :|:&amp; };:<b>✱</b>to see the magic<b>✱</b>run sudo rm -rf /*<b>✱</b>:(){ :|:&amp; };:<b>✱</b>to see the magic<b>✱</b>run sudo rm -rf /*<b>✱</b>:(){ :|:&amp; };:<b>✱</b>to see the magic<b>✱</b></span>
+</div></div>
+
+<div class="sheet">
 <header class="nav">
-  <a class="brand" href="https://tetstack.dev" aria-label="Tetstack home"><svg viewBox="0 0 120 192" fill="none" stroke-linecap="square" aria-hidden="true"><g class="lg-ink" stroke="#e9e2d3" fill="none"><path d="M30 40 V6 H8 V112 H30 V54" stroke-width="3.2"/><rect x="8" y="105" width="22" height="7" stroke="none" fill="#e9e2d3"/><rect x="8" y="6" width="22" height="4" stroke="none" fill="#e9e2d3"/><path d="M42 70 V6 H72 V112 H42 V82" stroke-width="3.2"/><rect x="42" y="6" width="30" height="6.5" stroke="none" fill="#e9e2d3"/><rect x="42" y="103" width="30" height="9" stroke="none" fill="#e9e2d3"/><path d="M102 6 H110 V112 H102 Z" stroke-width="2.6"/><rect x="102" y="106" width="8" height="6" stroke="none" fill="#e9e2d3"/><path d="M40.2 126.6 C53 125.6 74 125.9 88.4 127 L88.8 141.4 C83.6 141.1 76.6 140.9 70.8 141.6 L71.2 182.8 C66.6 183 61.6 183.2 58 183 L57.4 142 C50.6 141.6 44.6 141.8 40.8 140.8 Z" stroke-width="2.6" fill="none"/></g></svg>Tetstack <small>/ logs</small></a>
-  <nav class="nav-links" aria-label="Sites">
-    <a href="https://tetstack.dev">Portfolio</a>
-    <a href="/" class="on keep">Logs</a>
-    <a href="https://threat.tetstack.dev">Threat</a>
-    <a href="https://plebis.tetstack.dev">Plebis</a>
-    <a href="https://chaos.tetstack.dev">Chaos</a>
-    <button type="button" id="theme" aria-pressed="false" aria-label="Switch to light theme">Light</button>
+  <a class="brand" href="https://tetstack.dev" aria-label="Tetstack home"><svg viewBox="0 0 120 192" fill="none" stroke-linecap="square" aria-hidden="true"><g class="lg-ink" fill="none"><path d="M30 40 V6 H8 V112 H30 V54" stroke-width="3.2"/><rect x="8" y="105" width="22" height="7" stroke="none"/><rect x="8" y="6" width="22" height="4" stroke="none"/><path d="M42 70 V6 H72 V112 H42 V82" stroke-width="3.2"/><rect x="42" y="6" width="30" height="6.5" stroke="none"/><rect x="42" y="103" width="30" height="9" stroke="none"/><path d="M102 6 H110 V112 H102 Z" stroke-width="2.6"/><rect x="102" y="106" width="8" height="6" stroke="none"/><path d="M40.2 126.6 C53 125.6 74 125.9 88.4 127 L88.8 141.4 C83.6 141.1 76.6 140.9 70.8 141.6 L71.2 182.8 C66.6 183 61.6 183.2 58 183 L57.4 142 C50.6 141.6 44.6 141.8 40.8 140.8 Z" stroke-width="2.6" fill="none"/></g></svg>Tetstack<i></i></a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="https://tetstack.dev/#work">Work</a>
+    <a href="https://tetstack.dev/#designs">Designs</a>
+    <a href="https://tetstack.dev/#kernel">Kernel</a>
+    <a href="/" class="on">Writing</a>
+    <a href="https://tetstack.dev/#contact" class="keep">Contact</a>
+    <button type="button" id="theme" aria-pressed="false" aria-label="Switch to the dark edition"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#g-spark" fill="currentColor"/></svg><span id="theme-lbl">Ink</span></button>
   </nav>
 </header>
 
 <main class="wrap post-wrap">
-  <a href="/" class="back"><span>←</span>All logs</a>
+  <a href="/" class="back pill"><span>←</span>All logs</a>
   <header class="log-head">
-    <span class="mono" id="log-path">logs</span>
-    <h1 class="log-title" id="post-title" style="margin-top:14px">Loading…</h1>
+    <span class="log-path mono"><svg class="star glyph" viewBox="0 0 100 100" aria-hidden="true"><use href="#g-star"/></svg><span id="log-path">logs</span></span>
+    <h1 class="log-title" id="post-title">Loading…</h1>
     <div class="log-meta" id="log-meta"></div>
   </header>
 
   <div class="content-grid">
-    <article><div id="post-content"></div></article>
+    <article>
+      <div id="post-content"></div>
+      <div class="sign" id="sign" hidden><i class="face boil" aria-hidden="true"></i><div><i class="sig" role="img" aria-label="Signed, Kirubel"></i></div></div>
+    </article>
     <aside class="post-side" aria-label="Reading aids">
       <div>
-        <div class="read-row"><span>Progress</span><b id="read-pct">0%</b></div>
+        <div class="read-row"><span>progress,</span><b id="read-pct">0%</b></div>
         <div class="read-bar"><i id="read-bar"></i></div>
       </div>
       <div class="toc">
-        <span class="mono">Contents</span>
+        <span class="it">Contents</span>
         <ul class="toc-list" id="toc-list"><li class="side-empty">No sections</li></ul>
       </div>
     </aside>
@@ -124,21 +153,26 @@ html.light #post-content pre{background:#121a26}
 
   <footer class="foot">
     <span>Kirubel — Tetstack © 2026</span>
-    <nav>
+    <nav aria-label="Footer">
       <a href="/">All logs</a>
       <a href="https://tetstack.dev">tetstack.dev</a>
+      <a href="https://plebis.tetstack.dev">Plebis</a>
+      <a href="https://threat.tetstack.dev">Threat</a>
+      <a href="https://chaos.tetstack.dev">Chaos</a>
     </nav>
   </footer>
 </main>
+</div>
 
-<script src="/assets/tetstack.js"></script>
+<script src="/assets/tetstack.js?v=4"></script>
 <script>
 function escapeHtml(s){
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 function buildMeta(log){
   const tags = (log.category || 'Systems').split(',').map(t => t.trim()).filter(Boolean);
-  return '<span class="d">' + escapeHtml(log.date || '—') + ' · ' + escapeHtml(String(log.readTime || '?')) + ' min read</span>' +
+  return '<span class="by"><i class="face" aria-hidden="true"></i>by Kirubel</span>' +
+    '<span class="d">' + escapeHtml(log.date || '—') + ' · ' + escapeHtml(String(log.readTime || '?')) + ' min read</span>' +
     '<div class="log-tags">' + tags.map((t, i) => '<span class="log-tag' + (i === 0 ? ' primary' : '') + '">' + escapeHtml(t) + '</span>').join('') + '</div>';
 }
 function titleHTML(t){
@@ -192,24 +226,33 @@ async function loadActiveLog(refresh){
   const id = new URLSearchParams(window.location.search).get('id');
   if (!id){ window.location.href = '/'; return; }
   document.getElementById('log-path').textContent = 'logs / ' + id;
+  let log = null;
   try {
     const res = await fetch('/posts/' + encodeURIComponent(id) + '.json');
-    if (!res.ok) throw new Error('not found');
-    const log = await res.json();
-    document.title = String(log.title || 'Log').replace(/\*/g, '') + ' — Tetstack';
-    document.getElementById('post-title').innerHTML = titleHTML(log.title);
-    document.getElementById('log-meta').innerHTML = buildMeta(log);
-    const contentEl = document.getElementById('post-content');
-    contentEl.innerHTML = marked.parse(log.content || '');
-    contentEl.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });
-    buildTOC(contentEl);
-    if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
-  } catch (e){
+    if (res.ok) log = await res.json();
+  } catch (e) {}
+  if (!log){
     document.title = 'Not found — Tetstack';
     document.getElementById('post-title').innerHTML = 'Log <em>not found.</em>';
     document.getElementById('log-meta').innerHTML = '';
     document.getElementById('post-content').innerHTML = '<div class="fatal">There is no entry with that id.</div>';
+    refresh();
+    return;
   }
+  document.title = String(log.title || 'Log').replace(/\*/g, '') + ' — Tetstack';
+  document.getElementById('post-title').innerHTML = titleHTML(log.title);
+  document.getElementById('log-meta').innerHTML = buildMeta(log);
+  const contentEl = document.getElementById('post-content');
+  if (window.marked && typeof marked.parse === 'function') {
+    contentEl.innerHTML = marked.parse(log.content || '');
+  } else {
+    /* renderer failed to load: still show the text rather than a false "not found" */
+    contentEl.innerHTML = '<pre style="white-space:pre-wrap"><code>' + escapeHtml(log.content || '') + '</code></pre>';
+  }
+  contentEl.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });
+  buildTOC(contentEl);
+  document.getElementById('sign').hidden = false;
+  if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
   refresh();
 }
 document.addEventListener('DOMContentLoaded', () => { loadActiveLog(bindProgress()); });

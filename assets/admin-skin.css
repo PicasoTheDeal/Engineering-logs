@@ -1,37 +1,39 @@
 /* Admin skin — maps the admin console's local tokens onto the site theme (tetstack.css).
-   Dark values live on :root, light values on html.light. No self-referencing vars. */
+   Ink (dark) values live on :root, paper values on html.light (the default). No self-referencing vars. */
 :root{
-  --bg:#0c1118;
-  --fg:#e9e2d3;
-  --fg-dim:rgba(233,226,211,.64);
-  --fg-faint:rgba(233,226,211,.4);
-  --fg-ghost:rgba(233,226,211,.08);
-  --line:rgba(233,226,211,.1);
-  --line-hi:rgba(233,226,211,.24);
-  --white:#e9e2d3;
-  --black:#0c1118;
-  --chartreuse:#e4a53a;
-  --lime-cream:#e4a53a;
-  --forest-moss:rgba(233,226,211,.4);
+  --bg:#141412;
+  --fg:#efeadf;
+  --fg-dim:rgba(239,234,223,.7);
+  --fg-faint:rgba(239,234,223,.46);
+  --fg-ghost:rgba(239,234,223,.08);
+  --line:rgba(239,234,223,.13);
+  --line-hi:rgba(239,234,223,.32);
+  --white:#efeadf;
+  --black:#141412;
+  --chartreuse:#efeadf;
+  --lime-cream:#efeadf;
+  --forest-moss:rgba(239,234,223,.46);
+  --acc:#efeadf;
   --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --font-serif:'Instrument Sans',ui-sans-serif,system-ui,sans-serif;
-  --font-pixel:'Bricolage',ui-sans-serif,system-ui,sans-serif;
+  --font-serif:'Gochi Hand',ui-rounded,system-ui,sans-serif;
+  --font-pixel:'Unbounded',ui-sans-serif,system-ui,sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
   --dune-bg:none;
 }
 html.light{
-  --bg:#ebe3d2;
-  --fg:#121a26;
-  --fg-dim:rgba(18,26,38,.66);
-  --fg-faint:rgba(18,26,38,.42);
-  --fg-ghost:rgba(18,26,38,.08);
-  --line:rgba(18,26,38,.12);
-  --line-hi:rgba(18,26,38,.26);
-  --white:#121a26;
-  --black:#ebe3d2;
-  --chartreuse:#b5491b;
-  --lime-cream:#b5491b;
-  --forest-moss:rgba(18,26,38,.42);
+  --bg:#f1ede3;
+  --fg:#121212;
+  --fg-dim:rgba(18,18,18,.7);
+  --fg-faint:rgba(18,18,18,.48);
+  --fg-ghost:rgba(18,18,18,.07);
+  --line:rgba(18,18,18,.14);
+  --line-hi:rgba(18,18,18,.34);
+  --white:#121212;
+  --black:#f1ede3;
+  --chartreuse:#121212;
+  --lime-cream:#121212;
+  --forest-moss:rgba(18,18,18,.48);
+  --acc:#121212;
 }
 
 html,body{background:var(--bg)}
@@ -61,8 +63,8 @@ body{color:var(--fg);transition:background .5s var(--ease),color .5s var(--ease)
 
 input[type="password"],input[type="text"],input[type="number"],textarea{background-color:var(--img-bg)!important;background-image:none!important;border-radius:8px;border-color:var(--line)!important;color:var(--fg)!important;caret-color:var(--acc)}
 input:hover,textarea:hover{border-color:var(--line-2)!important}
-input:focus,textarea:focus{border-color:var(--acc)!important;box-shadow:0 0 0 3px rgba(228,165,58,.18)!important}
-html.light input:focus,html.light textarea:focus{box-shadow:0 0 0 3px rgba(181,73,27,.16)!important}
+input:focus,textarea:focus{border-color:var(--acc)!important;box-shadow:0 0 0 3px rgba(239,234,223,.25)!important}
+html.light input:focus,html.light textarea:focus{box-shadow:0 0 0 3px rgba(18,18,18,.16)!important}
 
 .btn{border-radius:999px!important;height:48px;padding:0 24px!important}
 .btn-primary,.btn-danger{background:var(--fg)!important;color:var(--bg)!important;border:1px solid var(--fg)!important;box-shadow:none}

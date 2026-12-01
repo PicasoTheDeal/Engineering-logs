@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0c1118">
+<meta name="theme-color" content="#111111">
 <meta name="description" content="Engineering logs by Kirubel (Tetstack): research notes and write-ups on security tooling, kernels and systems.">
 <title>Tetstack — Engineering logs</title>
 <link rel="canonical" href="https://logs.tetstack.dev/">
@@ -20,94 +20,145 @@
 <meta name="twitter:description" content="Research notes and write-ups on security tooling, kernels, systems, and the occasional worst Wednesday.">
 <meta name="twitter:image" content="https://logs.tetstack.dev/assets/og.jpg">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{if(localStorage.getItem('tetstack-theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
-<link rel="stylesheet" href="/assets/tetstack.css">
+<link rel="preload" href="/assets/fonts/unbounded-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/gochi-hand-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem('tetstack-theme')!=='dark')document.documentElement.classList.add('light')}catch(e){document.documentElement.classList.add('light')}</script>
+<link rel="stylesheet" href="/assets/tetstack.css?v=5">
 <style>
-.hero{padding:calc(120px + 6vh) 0 0}
-.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(38px,6vw,92px);line-height:1;letter-spacing:-.035em;font-variation-settings:'opsz' 96}
-.hero h1 em{font-style:normal;color:var(--acc)}
-.hero-row{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;margin-top:clamp(36px,5vw,64px);align-items:end}
-.hero p{font-size:clamp(17px,1.45vw,21px);line-height:1.5;color:var(--fg-2);max-width:40ch}
-.hero p b{font-weight:500;color:var(--fg)}
-.stats{display:flex;gap:28px;justify-self:end;font-size:13px;color:var(--fg-2)}
-.stats span{display:flex;flex-direction:column;gap:2px}
-.stats b{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.6vw,38px);line-height:1;letter-spacing:-.03em;color:var(--fg)}
-@media (max-width:860px){.hero-row{grid-template-columns:1fr;gap:26px}.stats{justify-self:start}}
+.hero{position:relative;padding:clamp(34px,5vw,64px) 0 clamp(40px,5vw,70px)}
+.cover-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.cover-top .it{font-size:clamp(17px,1.6vw,22px);line-height:1.15;color:var(--fg-2)}
+.pageno{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.pageno .sig-mark{width:clamp(110px,10vw,150px);margin-bottom:-6px}
+.pageno .mono{border-top:1.5px solid var(--fg);padding-top:3px;min-width:84px;text-align:right}
+.word{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(18px,3vw,48px);margin-top:clamp(16px,2.6vw,34px)}
+.word h1{font-family:var(--display);font-weight:600;line-height:.86;letter-spacing:-.045em}
+.word h1 .a{display:block;font-size:min(7.4vw,104px);letter-spacing:-.04em}
+.word h1 .b{display:block;font-size:min(19vw,272px);margin-left:-.04em;white-space:nowrap}
+.word h1 .b .star{width:.4em;height:.4em;vertical-align:baseline;position:relative;top:-.42em;margin-left:.06em}
+.stats{list-style:none;font-family:var(--mono);font-size:12.5px;line-height:1.9;color:var(--fg-2);padding-bottom:1.4em;flex:none;text-align:right}
+.stats b{font-weight:400;color:var(--fg)}
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 180px;gap:clamp(20px,3vw,48px);align-items:end;margin-top:clamp(26px,3.5vw,48px)}
+.intro p{font-family:var(--serif);font-size:clamp(28px,3vw,44px);line-height:1.1;color:var(--fg);max-width:22ch}
+.intro p b{font-weight:500;color:var(--fg)}
+.byline{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.by-l{font-size:20px;color:var(--fg-2)}
+#tag-cloud{display:contents}
+.me{position:relative;width:150px;justify-self:end}
+.me .it{position:absolute;left:-60px;top:6px;font-size:26px;color:var(--fg-2);rotate:-6deg;white-space:nowrap}
+.me svg{position:absolute;left:-46px;top:34px;width:46px;height:38px}
+@media (max-width:860px){
+  .word{display:block}
+  .word h1 .a{font-size:10.4vw}.word h1 .b{font-size:24vw}
+  .stats{display:flex;gap:16px;text-align:left;padding:14px 0 0}
+  .intro{grid-template-columns:1fr 110px}
+  .intro .byline{grid-column:1/-1;grid-row:3}
+  .me{width:110px}.me .it,.me svg{display:none}
+}
 
-.stream{padding:clamp(80px,11vw,150px) 0 0}
-.filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:clamp(22px,3vw,34px)}
-.filters .mono{margin-right:8px}
-.chip{font-size:12.5px;color:var(--fg-2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;transition:color .25s,border-color .25s,background .25s}
-.chip:hover{color:var(--fg);border-color:var(--line-2)}
+.stream{border-top:1.5px solid var(--fg);padding-top:clamp(30px,4vw,50px)}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:clamp(26px,3.5vw,42px)}
+.filters .it{font-size:26px;margin-right:8px}
+.chip{font-family:var(--mono);font-size:12px;color:var(--fg-2);border:1.5px solid var(--line-2);border-radius:999px;padding:4px 12px 5px;transition:color .25s,border-color .25s,background .25s,transform .3s var(--ease)}
+.chip:hover{color:var(--fg);border-color:var(--fg);transform:rotate(-2deg)}
 .chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.chip-more{color:var(--fg-3)}
-#clear-tags{font-size:12.5px;color:var(--fg-3);margin-left:6px}#clear-tags:hover{color:var(--fg)}
+.chip-more{color:var(--fg-3);border-style:dashed}
+#clear-tags{font-family:var(--mono);font-size:12px;color:var(--fg-3);margin-left:6px}#clear-tags:hover{color:var(--fg)}
 #clear-tags[hidden]{display:none}
-.posts{border-top:1px solid var(--line)}
-.post{display:grid;grid-template-columns:130px 1fr 170px;gap:28px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line);transition:opacity .35s}
-.posts:hover .post{opacity:.45}.posts .post:hover{opacity:1}
+
+.posts{border-top:1px solid var(--line-2)}
+.post{position:relative;display:grid;grid-template-columns:120px minmax(0,1fr) 190px;gap:clamp(18px,2.6vw,36px);align-items:start;padding:clamp(26px,3vw,40px) 0;border-bottom:1px solid var(--line-2);transition:opacity .35s,padding .45s var(--ease)}
+.posts:hover .post{opacity:.42}.posts .post:hover{opacity:1;padding-left:10px}
 .post[hidden]{display:none}
-.post .d{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--fg-3);display:flex;flex-direction:column;gap:6px}
-.post .d i{font-style:normal;color:var(--acc)}
-.post h2{font-family:var(--serif);font-weight:500;font-size:clamp(20px,1.9vw,27px);line-height:1.15;letter-spacing:-.02em}
-.post h2 em{font-style:normal;color:var(--acc)}
-.post p{margin-top:8px;font-size:15px;color:var(--fg-2);max-width:66ch;display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.post .t{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;font-size:11.5px;color:var(--fg-3)}
-.post .t span{border:1px solid var(--line);border-radius:999px;padding:2px 9px}
-.post .t span:first-child{color:var(--acc);border-color:rgba(228,165,58,.4)}
-html.light .post .t span:first-child{border-color:rgba(181,73,27,.4)}
+.post .n{display:flex;flex-direction:column;gap:8px}
+.post .n b{font-family:var(--display);font-weight:600;font-size:clamp(36px,4vw,56px);line-height:.85;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--fg);transition:color .35s}
+.post:hover .n b{color:var(--fg)}
+.post .n span{font-family:var(--mono);font-size:11.5px;color:var(--fg-3);line-height:1.5}
+.post h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.7vw,40px);line-height:1.08;letter-spacing:-.005em}
+.post h2 em{font-style:italic}
+.post h2 em{font-family:var(--scrawl);font-weight:700;font-size:1.06em;text-decoration:underline wavy currentColor;text-decoration-thickness:.035em;text-underline-offset:.16em;text-decoration-skip-ink:none}
+.post p{margin-top:12px;font-size:15.5px;color:var(--fg-2);max-width:64ch;display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.post .t{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px}
+.post .t span{font-family:var(--mono);font-size:11px;color:var(--fg-2);border:1.5px solid var(--line-2);border-radius:999px;padding:2px 9px 3px}
+.post .t span:first-child{color:var(--fg);border-color:var(--fg)}
+.post .go{position:absolute;right:0;bottom:clamp(26px,3vw,40px);font-family:var(--mono);font-size:12px;opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .4s var(--ease)}
+.post:hover .go{opacity:1;transform:none}
 .msg{padding:28px 0;font-size:14px;color:var(--fg-3)}
 .msg.err{color:var(--red)}
-.list-foot{display:flex;justify-content:space-between;align-items:center;padding-top:20px;font-size:13px;color:var(--fg-2)}
-@media (max-width:860px){.post{grid-template-columns:1fr;gap:10px}.post .d{flex-direction:row;gap:14px}.post .t{justify-content:flex-start}}
+.list-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:20px;font-family:var(--mono);font-size:12px;color:var(--fg-2)}
+@media (max-width:860px){.post{grid-template-columns:1fr;gap:12px}.post .n{flex-direction:row;align-items:baseline;gap:14px}.post .t{justify-content:flex-start}.posts .post:hover{padding-left:0}.post .go{display:none}}
 </style>
 </head>
 <body>
-<div id="grain" aria-hidden="true"></div>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="boil" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence id="boil-n" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter>
+    <symbol id="g-star" viewBox="0 0 100 100"><path d="M50.0 0.0 L59.2 27.8 L85.4 14.6 L72.2 40.8 L100.0 50.0 L72.2 59.2 L85.4 85.4 L59.2 72.2 L50.0 100.0 L40.8 72.2 L14.6 85.4 L27.8 59.2 L0.0 50.0 L27.8 40.8 L14.6 14.6 L40.8 27.8Z"/></symbol>
+    <symbol id="g-spark" viewBox="0 0 40 40"><path d="M20 0C21 13 27 19 40 20 27 21 21 27 20 40 19 27 13 21 0 20 13 19 19 13 20 0Z"/></symbol>
+  </defs>
+</svg>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track">
+  <span>run sudo rm -rf /*<b>✱</b>:(){ :|:&amp; };:<b>✱</b>to see the magic<b>✱</b>run sudo rm -rf /*<b>✱</b>:(){ :|:&amp; };:<b>✱</b>to see the magic<b>✱</b>run sudo rm -rf /*<b>✱</b>:(){ :|:&amp; };:<b>✱</b>to see the magic<b>✱</b>run sudo rm -rf /*<b>✱</b>:(){ :|:&amp; };:<b>✱</b>to see the magic<b>✱</b></span>
+  <span>run sudo rm -rf /*<b>✱</b>:(){ :|:&amp; };:<b>✱</b>to see the magic<b>✱</b>run sudo rm -rf /*<b>✱</b>:(){ :|:&amp; };:<b>✱</b>to see the magic<b>✱</b>run sudo rm -rf /*<b>✱</b>:(){ :|:&amp; };:<b>✱</b>to see the magic<b>✱</b>run sudo rm -rf /*<b>✱</b>:(){ :|:&amp; };:<b>✱</b>to see the magic<b>✱</b></span>
+</div></div>
+
+<div class="sheet">
 <header class="nav">
-  <a class="brand" href="https://tetstack.dev" aria-label="Tetstack home"><svg viewBox="0 0 120 192" fill="none" stroke-linecap="square" aria-hidden="true"><g class="lg-ink" stroke="#e9e2d3" fill="none"><path d="M30 40 V6 H8 V112 H30 V54" stroke-width="3.2"/><rect x="8" y="105" width="22" height="7" stroke="none" fill="#e9e2d3"/><rect x="8" y="6" width="22" height="4" stroke="none" fill="#e9e2d3"/><path d="M42 70 V6 H72 V112 H42 V82" stroke-width="3.2"/><rect x="42" y="6" width="30" height="6.5" stroke="none" fill="#e9e2d3"/><rect x="42" y="103" width="30" height="9" stroke="none" fill="#e9e2d3"/><path d="M102 6 H110 V112 H102 Z" stroke-width="2.6"/><rect x="102" y="106" width="8" height="6" stroke="none" fill="#e9e2d3"/><path d="M40.2 126.6 C53 125.6 74 125.9 88.4 127 L88.8 141.4 C83.6 141.1 76.6 140.9 70.8 141.6 L71.2 182.8 C66.6 183 61.6 183.2 58 183 L57.4 142 C50.6 141.6 44.6 141.8 40.8 140.8 Z" stroke-width="2.6" fill="none"/></g></svg>Tetstack <small>/ logs</small></a>
-  <nav class="nav-links" aria-label="Sites">
-    <a href="https://tetstack.dev">Portfolio</a>
-    <a href="/" class="on keep">Logs</a>
-    <a href="https://threat.tetstack.dev">Threat</a>
-    <a href="https://plebis.tetstack.dev">Plebis</a>
-    <a href="https://chaos.tetstack.dev">Chaos</a>
-    <button type="button" id="theme" aria-pressed="false" aria-label="Switch to light theme">Light</button>
+  <a class="brand" href="https://tetstack.dev" aria-label="Tetstack home"><svg viewBox="0 0 120 192" fill="none" stroke-linecap="square" aria-hidden="true"><g class="lg-ink" fill="none"><path d="M30 40 V6 H8 V112 H30 V54" stroke-width="3.2"/><rect x="8" y="105" width="22" height="7" stroke="none"/><rect x="8" y="6" width="22" height="4" stroke="none"/><path d="M42 70 V6 H72 V112 H42 V82" stroke-width="3.2"/><rect x="42" y="6" width="30" height="6.5" stroke="none"/><rect x="42" y="103" width="30" height="9" stroke="none"/><path d="M102 6 H110 V112 H102 Z" stroke-width="2.6"/><rect x="102" y="106" width="8" height="6" stroke="none"/><path d="M40.2 126.6 C53 125.6 74 125.9 88.4 127 L88.8 141.4 C83.6 141.1 76.6 140.9 70.8 141.6 L71.2 182.8 C66.6 183 61.6 183.2 58 183 L57.4 142 C50.6 141.6 44.6 141.8 40.8 140.8 Z" stroke-width="2.6" fill="none"/></g></svg>Tetstack<i></i></a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="https://tetstack.dev/#work">Work</a>
+    <a href="https://tetstack.dev/#designs">Designs</a>
+    <a href="https://tetstack.dev/#kernel">Kernel</a>
+    <a href="/" class="on">Writing</a>
+    <a href="https://tetstack.dev/#contact" class="keep">Contact</a>
+    <button type="button" id="theme" aria-pressed="false" aria-label="Switch to the dark edition"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#g-spark" fill="currentColor"/></svg><span id="theme-lbl">Ink</span></button>
   </nav>
 </header>
 
-<main>
-  <section class="hero wrap">
-    <h1 class="rv">Engineering logs, <em>written down.</em></h1>
-    <div class="hero-row">
-      <p class="rv">Research notes and write-ups on the things I build and break: security tooling, kernels, systems, and the occasional <b>worst Wednesday</b>.</p>
-      <div class="stats rv">
-        <span><b id="stat-entries">—</b>entries</span>
-        <span><b id="stat-tags">—</b>tags</span>
-        <span><b id="stat-last">—</b>last write</span>
-      </div>
+<main class="wrap">
+  <section class="hero">
+    <div class="cover-top">
+      <p class="it">Research notes /<br>Write-ups</p>
+      <span class="mono">logs.tetstack.dev</span>
+      <div class="pageno"><i class="sig sig-mark" role="img" aria-label="Kirubel's signature"></i><span class="mono">vol. 26</span></div>
+    </div>
+    <div class="word">
+      <h1><span class="sr">Engineering logs</span><span class="a" aria-hidden="true">ENGINEERING</span><span class="b" aria-hidden="true">L<i class="fo"></i>GS<svg class="star glyph" viewBox="0 0 100 100"><use href="#g-star"/></svg></span></h1>
+      <ul class="stats">
+        <li><b id="stat-entries">—</b> entries</li>
+        <li><b id="stat-tags">—</b> tags</li>
+        <li>last write <b id="stat-last">—</b></li>
+      </ul>
+    </div>
+    <div class="intro">
+      <p class="rv">Stuff I build &amp; <span class="mk">break.</span></p>
+      <div class="byline rv"><span class="it by-l">written by</span><a class="pill" href="https://tetstack.dev">Kirubel_Tetstack ↗</a></div>
+      <div class="me rv" aria-hidden="true"><span class="it">me</span><svg class="dd" viewBox="0 0 46 38"><path pathLength="1" d="M2 6 C16 2 32 10 38 28"/><path pathLength="1" d="M28 26 L39 30 L42 18"/></svg><i class="face boil"></i></div>
     </div>
   </section>
 
-  <section class="stream wrap" aria-label="Log entries">
-    <div class="filters rv"><span class="mono">Filter</span><div id="tag-cloud" style="display:contents"></div><button type="button" id="clear-tags" hidden>clear ×</button></div>
+  <section class="stream" aria-label="Log entries">
+    <div class="filters rv"><span class="it">Filter,</span><div id="tag-cloud"></div><button type="button" id="clear-tags" hidden>clear ×</button></div>
     <div class="posts rv" id="posts-container"><p class="msg">Loading entries…</p></div>
     <div class="list-foot rv"><span><span id="shown-count">0</span> shown</span><a class="ul" href="https://github.com/PicasoTheDeal/Engineering-logs" target="_blank" rel="noopener noreferrer">Source on GitHub →</a></div>
   </section>
 
-  <footer class="foot wrap">
+  <footer class="foot">
     <span>Kirubel — Tetstack © 2026</span>
-    <nav>
+    <nav aria-label="Footer">
       <a href="https://tetstack.dev">tetstack.dev</a>
+      <a href="https://plebis.tetstack.dev">Plebis</a>
+      <a href="https://threat.tetstack.dev">Threat</a>
+      <a href="https://chaos.tetstack.dev">Chaos</a>
       <a href="https://github.com/PicasoTheDeal" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://t.me/Tetstack" target="_blank" rel="noopener noreferrer">Telegram</a>
     </nav>
   </footer>
 </main>
+</div>
 
-<script src="/assets/tetstack.js"></script>
+<script src="/assets/tetstack.js?v=4"></script>
 <script>
 function escapeHtml(s){
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -131,12 +182,13 @@ function renderEntry(log, idx){
   const tags = tagsOf(log);
   const a = document.createElement('a');
   a.className = 'post';
-  a.href = '/post.html?id=' + encodeURIComponent(log.id);
+  a.href = '/post?id=' + encodeURIComponent(log.id);
   a.dataset.tags = JSON.stringify(tags.map(t => t.toLowerCase()));
   a.innerHTML =
-    '<span class="d"><i>' + String(idx + 1).padStart(2, '0') + '</i><span>' + fmtDate(d) + '</span><span>' + escapeHtml(String(log.readTime || '?')) + ' min</span></span>' +
+    '<span class="n"><b>' + String(idx + 1).padStart(2, '0') + '</b><span>' + fmtDate(d) + '<br>' + escapeHtml(String(log.readTime || '?')) + ' min read</span></span>' +
     '<span><h2>' + escapeHtml(log.title || 'untitled').replace(/\*([^*]+)\*/g, '<em>$1</em>') + '</h2><p>' + escapeHtml(log.excerpt || '') + '</p></span>' +
-    '<span class="t">' + tags.slice(0, 3).map(t => '<span>' + escapeHtml(t) + '</span>').join('') + (tags.length > 3 ? '<span>+' + (tags.length - 3) + '</span>' : '') + '</span>';
+    '<span class="t">' + tags.slice(0, 3).map(t => '<span>' + escapeHtml(t) + '</span>').join('') + (tags.length > 3 ? '<span>+' + (tags.length - 3) + '</span>' : '') + '</span>' +
+    '<span class="go" aria-hidden="true">read ↗</span>';
   return a;
 }
 
@@ -194,7 +246,7 @@ async function fetchLogs(){
       }
     }
     drawChips();
-    setText('stat-entries', logs.length);
+    setText('stat-entries', String(logs.length).padStart(2, '0'));
     setText('stat-tags', tagCount.size);
     setText('stat-last', shortDate(parseDate(sorted[0].date)));
     applyFilter();

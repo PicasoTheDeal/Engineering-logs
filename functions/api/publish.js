@@ -46,6 +46,9 @@ export async function onRequest(context) {
     return { sha: data.sha, content: b64decode(data.content || "") };
   };
 
+  // Post ids become repo paths (posts/{id}.json): keep them to a safe charset.
+  const validId = (id) => typeof id === "string" && /^[\w.-]{1,120}$/.test(id) && !id.includes("..");
+
   try {
     if (!token) {
       return json({ error: "Server misconfigured", details: "GITHUB_TOKEN env var is not set" }, 500);
@@ -70,6 +73,7 @@ export async function onRequest(context) {
         return json({ error: "Access token validation failure." }, 401);
       }
       if (!id) return json({ error: "Missing node id" }, 400);
+      if (!validId(id)) return json({ error: "Invalid node id", details: "letters, digits, '-', '_' and '.' only" }, 400);
 
       const existing = await getSha(`posts/${id}.json`);
       if (!existing) return json({ error: `Node "${id}" not found` }, 404);
@@ -109,6 +113,7 @@ export async function onRequest(context) {
       if (!id || !title || !content) {
         return json({ error: "Missing required fields", details: "id, title, content required" }, 400);
       }
+      if (!validId(id)) return json({ error: "Invalid node id", details: "letters, digits, '-', '_' and '.' only" }, 400);
 
       const date = new Date().toLocaleDateString("en-US", {
         year: "numeric", month: "short", day: "numeric",
