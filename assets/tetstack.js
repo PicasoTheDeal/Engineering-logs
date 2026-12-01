@@ -26,20 +26,23 @@
     })(0);
   }
 
-  /* the face in the O peeks toward the cursor */
-  var fo = doc.querySelector('.fo');
-  if (fo && !RM && window.matchMedia('(hover: hover)').matches) {
-    var raf = 0;
-    window.addEventListener('mousemove', function (e) {
-      if (raf) return;
-      raf = requestAnimationFrame(function () {
-        raf = 0;
-        var r = fo.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-        fo.style.setProperty('--fx', (-(e.clientX - (r.left + r.width / 2)) / innerWidth * 14).toFixed(2) + '%');
-        fo.style.setProperty('--fy', (-(e.clientY - (r.top + r.height / 2)) / innerHeight * 12).toFixed(2) + '%');
+  /* the face in the O stays put; only its pupils follow the pointer */
+  (function () {
+    var fo = doc.querySelector('.fo'); if (!fo || RM) return;
+    var eyes = Array.prototype.slice.call(fo.querySelectorAll('.eye')), raf = 0, px = 0, py = 0;
+    function look() {
+      raf = 0;
+      var r = fo.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      var rx = r.width * .06, ry = r.width * .036;
+      eyes.forEach(function (e) {
+        var b = e.getBoundingClientRect(), cx = b.left + b.width / 2 - (parseFloat(e.style.getPropertyValue('--ex')) || 0), cy = b.top + b.height / 2 - (parseFloat(e.style.getPropertyValue('--ey')) || 0);
+        var dx = px - cx, dy = py - cy, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 240);
+        e.style.setProperty('--ex', (dx / d * rx * k).toFixed(2) + 'px');
+        e.style.setProperty('--ey', (dy / d * ry * k).toFixed(2) + 'px');
       });
-    }, { passive: true });
-  }
+    }
+    window.addEventListener('pointermove', function (ev) { px = ev.clientX; py = ev.clientY; if (!raf) raf = requestAnimationFrame(look); }, { passive: true });
+  })();
 
   requestAnimationFrame(function () { requestAnimationFrame(function () { if (doc.body) doc.body.classList.add('ready'); }); });
 
