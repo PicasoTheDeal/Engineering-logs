@@ -1,0 +1,9 @@
+{
+  "id": "AndroidStudio-001",
+  "title": "Android Studio's warning is just a nightmare for my ADHD",
+  "category": "Android, Kotlin, Android Studio, Error",
+  "readTime": "1",
+  "date": "Dec 16, 2026",
+  "excerpt": "Just a simple preference on the Android Studios warning system.",
+  "content": "# Android Studio's Error message is nerve touching for my ADHD\n\n## I have been using Android Studio to make android apps and what piss me off on .xml files\n\nThe amount of warnings I am seeing on file is just messing up with me because some how my brain needs to solve all the warnings or the app feels incomplete. skipping the unwritten rule of \n\n<img src=\"https://github.com/PicasoTheDeal/Engineering-logs/blob/main/assets/images/androidstudio-01.png?raw=true\"/>\n\n\n    `\"if it works don't touch it\"`\n    \n    \nand end up in a whole spiral of fixing every warning on every file, even tho I don't need to and it's unnecessary, But the amount of warnings are too much to bare. It's like an OCD person owning a cat it will be a mess always and the guy will torment in hell just fixing every time the cat knocks or move from it's place."
+}
