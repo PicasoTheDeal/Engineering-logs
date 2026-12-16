@@ -1,5 +1,13 @@
 [
   {
+    "id": "AndroidStudio-001",
+    "title": "Android Studio's warning is just a nightmare for my ADHD",
+    "category": "Android, Kotlin, Android Studio, Error",
+    "readTime": "1",
+    "date": "Dec 16, 2026",
+    "excerpt": "Just a simple preference on the Android Studios warning system."
+  },
+  {
     "id": "OS-SLOP-001",
     "title": "Why Omarchy and Windows are slop and a spyware plus a bloatware.",
     "category": "Security, Omarchy, Windows, Linux, Privacy, Docker, Telemetry, Recall, CVE, Patch Tuesday, Distros",
