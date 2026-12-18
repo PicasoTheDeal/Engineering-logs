@@ -172,7 +172,7 @@ function escapeHtml(s){
 function buildMeta(log){
   const tags = (log.category || 'Systems').split(',').map(t => t.trim()).filter(Boolean);
   return '<span class="by"><i class="face" aria-hidden="true"></i>by Kirubel</span>' +
-    '<span class="d">' + escapeHtml(log.date || '—') + ' · ' + escapeHtml(String(log.readTime || '?')) + ' min read</span>' +
+    '<span class="d">' + escapeHtml(log.date || '—') + ' · ' + escapeHtml(String(log.readTime || '?')) + ' min read<span id="log-views" hidden></span></span>' +
     '<div class="log-tags">' + tags.map((t, i) => '<span class="log-tag' + (i === 0 ? ' primary' : '') + '">' + escapeHtml(t) + '</span>').join('') + '</div>';
 }
 function titleHTML(t){
@@ -222,6 +222,18 @@ function bindProgress(){
   update();
   return update;
 }
+/* one view per device: the server keeps a device cookie and counts each device once */
+async function countView(id){
+  try {
+    const res = await fetch('/api/views', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) });
+    if (!res.ok) return;
+    const n = Number((await res.json()).views);
+    const el = document.getElementById('log-views');
+    if (!el || !Number.isFinite(n)) return;
+    el.textContent = ' · ' + n.toLocaleString('en-US') + (n === 1 ? ' view' : ' views');
+    el.hidden = false;
+  } catch (e) {}
+}
 async function loadActiveLog(refresh){
   const id = new URLSearchParams(window.location.search).get('id');
   if (!id){ window.location.href = '/'; return; }
@@ -242,6 +254,7 @@ async function loadActiveLog(refresh){
   document.title = String(log.title || 'Log').replace(/\*/g, '') + ' — Tetstack';
   document.getElementById('post-title').innerHTML = titleHTML(log.title);
   document.getElementById('log-meta').innerHTML = buildMeta(log);
+  countView(id);
   const contentEl = document.getElementById('post-content');
   if (window.marked && typeof marked.parse === 'function') {
     contentEl.innerHTML = marked.parse(log.content || '');

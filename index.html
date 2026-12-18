@@ -184,8 +184,9 @@ function renderEntry(log, idx){
   a.className = 'post';
   a.href = '/post?id=' + encodeURIComponent(log.id);
   a.dataset.tags = JSON.stringify(tags.map(t => t.toLowerCase()));
+  a.dataset.id = log.id;
   a.innerHTML =
-    '<span class="n"><b>' + String(idx + 1).padStart(2, '0') + '</b><span>' + fmtDate(d) + '<br>' + escapeHtml(String(log.readTime || '?')) + ' min read</span></span>' +
+    '<span class="n"><b>' + String(idx + 1).padStart(2, '0') + '</b><span>' + fmtDate(d) + '<br>' + escapeHtml(String(log.readTime || '?')) + ' min read<span class="vw" hidden></span></span></span>' +
     '<span><h2>' + escapeHtml(log.title || 'untitled').replace(/\*([^*]+)\*/g, '<em>$1</em>') + '</h2><p>' + escapeHtml(log.excerpt || '') + '</p></span>' +
     '<span class="t">' + tags.slice(0, 3).map(t => '<span>' + escapeHtml(t) + '</span>').join('') + (tags.length > 3 ? '<span>+' + (tags.length - 3) + '</span>' : '') + '</span>' +
     '<span class="go" aria-hidden="true">read ↗</span>';
@@ -203,6 +204,21 @@ function applyFilter(){
   setText('shown-count', shown);
   document.getElementById('clear-tags').hidden = !active.size;
   document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', active.has(c.dataset.tag)));
+}
+
+async function loadViews(){
+  try {
+    const res = await fetch('/api/views', { cache: 'no-store' });
+    if (!res.ok) return;
+    const counts = await res.json();
+    document.querySelectorAll('#posts-container .post').forEach(el => {
+      const v = el.querySelector('.vw');
+      if (!v) return;
+      const n = Number(counts[el.dataset.id] || 0);
+      v.innerHTML = '<br>' + n.toLocaleString('en-US') + (n === 1 ? ' view' : ' views');
+      v.hidden = false;
+    });
+  } catch (e) {}
 }
 
 async function fetchLogs(){
@@ -251,6 +267,7 @@ async function fetchLogs(){
     setText('stat-last', shortDate(parseDate(sorted[0].date)));
     applyFilter();
     TS.reveal(postsContainer);
+    loadViews();
   } catch (e){
     postsContainer.innerHTML = '<p class="msg err">Couldn’t load the entries.</p>';
   }
