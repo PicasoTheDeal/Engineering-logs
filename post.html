@@ -23,7 +23,7 @@
 <link rel="preload" href="/assets/fonts/gochi-hand-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(localStorage.getItem('tetstack-theme')!=='dark')document.documentElement.classList.add('light')}catch(e){document.documentElement.classList.add('light')}</script>
-<link rel="stylesheet" href="/assets/tetstack.css?v=8">
+<link rel="stylesheet" href="/assets/tetstack.css?v=9">
 <!-- marked is self-hosted and pinned: the unpinned CDN path (marked/marked.min.js) stopped existing in marked v16 -->
 <script src="/assets/vendor/marked.umd.js?v=18.2.1"></script>
 <style>
@@ -44,7 +44,7 @@
 .log-meta .by{display:flex;align-items:center;gap:8px;font-family:var(--scrawl);font-style:normal;font-weight:700;font-size:19px;color:var(--fg-2)}
 .log-meta .by .face{width:30px}
 .log-tags{display:flex;flex-wrap:wrap;gap:5px}
-.log-tag{font-family:var(--mono);font-size:11px;color:var(--fg-2);border:1.5px solid var(--line-2);border-radius:999px;padding:2px 9px 3px}
+.log-tag{font-family:var(--mono);font-size:11px;color:var(--fg-2);border:1.5px solid var(--line-2);border-radius:6px;padding:2px 9px 3px}
 .log-tag.primary{color:var(--fg);border-color:var(--fg)}
 .content-grid>article{min-width:0}
 .content-grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:clamp(36px,6vw,90px);align-items:start}
@@ -67,8 +67,8 @@
 #post-content blockquote{position:relative;margin:0 0 28px;padding:6px 0 6px 24px;border-left:4px solid var(--fg);font-family:var(--serif);font-size:1.3em;line-height:1.3;color:var(--fg)}
 #post-content blockquote p:last-child{margin-bottom:0}
 #post-content code{font-family:var(--mono);font-size:.8em;color:var(--fg);background:var(--ghost);border:1px solid var(--line);border-radius:4px;padding:1px 6px;word-break:break-word}
-#post-content pre{position:relative;margin:0 0 30px;padding:22px 22px;border-radius:8px;background:#0b0b0a;border:1.5px solid var(--fg);overflow-x:auto;scrollbar-width:thin;line-height:1.65}
-#post-content pre code{font-size:13.5px;color:#efeadf;background:none;border:0;padding:0;word-break:normal}
+#post-content pre{position:relative;margin:0 0 30px;padding:22px 22px;border-radius:8px;background:#0b0a08;border:1.5px solid var(--fg);overflow-x:auto;scrollbar-width:thin;line-height:1.65}
+#post-content pre code{font-size:13.5px;color:#efe5cf;background:none;border:0;padding:0;word-break:normal}
 #post-content hr{border:0;height:24px;margin:44px 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24'%3E%3Cpath d='M2 12 Q 12 2 22 12 T 42 12 T 62 12 T 82 12 T 102 12 T 118 12' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") left center/120px 24px no-repeat}
 #post-content img{max-width:100%;height:auto;border-radius:6px;border:1.5px solid var(--fg)}
 #post-content table{width:100%;border-collapse:collapse;margin:0 0 28px;font-size:14px;display:block;overflow-x:auto}
@@ -78,6 +78,8 @@
 .post-side{position:sticky;top:96px;display:flex;flex-direction:column;gap:30px}
 .read-row{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--scrawl);font-style:normal;font-weight:700;font-size:20px;color:var(--fg-2)}
 .read-row b{font-family:var(--display);font-style:normal;font-weight:600;font-size:34px;letter-spacing:-.05em;color:var(--fg)}
+.views-row{padding-bottom:14px;border-bottom:1.5px solid var(--fg)}
+.views-row[hidden]{display:none}
 .read-bar{height:6px;margin-top:10px;border:1.5px solid var(--fg);border-radius:999px;overflow:hidden}
 .read-bar i{display:block;height:100%;width:0;background:var(--acc)}
 .toc .it{font-size:20px;color:var(--fg-2)}
@@ -140,6 +142,7 @@
       <div class="sign" id="sign" hidden><i class="face" aria-hidden="true"></i><div><i class="sig" role="img" aria-label="Signed, Kirubel"></i></div></div>
     </article>
     <aside class="post-side" aria-label="Reading aids">
+      <div class="read-row views-row" id="views-row" hidden><span>views,</span><b id="views-n">0</b></div>
       <div>
         <div class="read-row"><span>progress,</span><b id="read-pct">0%</b></div>
         <div class="read-bar"><i id="read-bar"></i></div>
@@ -172,7 +175,7 @@ function escapeHtml(s){
 function buildMeta(log){
   const tags = (log.category || 'Systems').split(',').map(t => t.trim()).filter(Boolean);
   return '<span class="by"><i class="face" aria-hidden="true"></i>by Kirubel</span>' +
-    '<span class="d">' + escapeHtml(log.date || '—') + ' · ' + escapeHtml(String(log.readTime || '?')) + ' min read<span id="log-views" hidden></span></span>' +
+    '<span class="d">' + escapeHtml(log.date || '—') + ' · ' + escapeHtml(String(log.readTime || '?')) + ' min read</span>' +
     '<div class="log-tags">' + tags.map((t, i) => '<span class="log-tag' + (i === 0 ? ' primary' : '') + '">' + escapeHtml(t) + '</span>').join('') + '</div>';
 }
 function titleHTML(t){
@@ -228,10 +231,10 @@ async function countView(id){
     const res = await fetch('/api/views', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) });
     if (!res.ok) return;
     const n = Number((await res.json()).views);
-    const el = document.getElementById('log-views');
-    if (!el || !Number.isFinite(n)) return;
-    el.textContent = ' · ' + n.toLocaleString('en-US') + (n === 1 ? ' view' : ' views');
-    el.hidden = false;
+    const row = document.getElementById('views-row');
+    if (!row || !Number.isFinite(n)) return;
+    document.getElementById('views-n').textContent = n.toLocaleString('en-US');
+    row.hidden = false;
   } catch (e) {}
 }
 async function loadActiveLog(refresh){

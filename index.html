@@ -24,7 +24,7 @@
 <link rel="preload" href="/assets/fonts/unbounded-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/gochi-hand-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(localStorage.getItem('tetstack-theme')!=='dark')document.documentElement.classList.add('light')}catch(e){document.documentElement.classList.add('light')}</script>
-<link rel="stylesheet" href="/assets/tetstack.css?v=8">
+<link rel="stylesheet" href="/assets/tetstack.css?v=9">
 <style>
 .hero{position:relative;padding:clamp(34px,5vw,64px) 0 clamp(40px,5vw,70px)}
 .cover-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
@@ -79,15 +79,20 @@
 .post h2 em{font-style:italic}
 .post h2 em{font-family:var(--scrawl);font-weight:700;font-size:1.06em;text-decoration:underline wavy currentColor;text-decoration-thickness:.035em;text-underline-offset:.16em;text-decoration-skip-ink:none}
 .post p{margin-top:12px;font-size:15.5px;color:var(--fg-2);max-width:64ch;display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.post .side{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .post .t{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px}
-.post .t span{font-family:var(--mono);font-size:11px;color:var(--fg-2);border:1.5px solid var(--line-2);border-radius:999px;padding:2px 9px 3px}
+.post .vw{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:12px;color:var(--fg-2)}
+.post .vw[hidden]{display:none}
+.post .vw svg{width:20px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.post .vw circle{fill:currentColor;stroke:none}
+.post .t span{font-family:var(--mono);font-size:11px;color:var(--fg-2);border:1.5px solid var(--line-2);border-radius:6px;padding:2px 9px 3px}
 .post .t span:first-child{color:var(--fg);border-color:var(--fg)}
 .post .go{position:absolute;right:0;bottom:clamp(26px,3vw,40px);font-family:var(--mono);font-size:12px;opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .4s var(--ease)}
 .post:hover .go{opacity:1;transform:none}
 .msg{padding:28px 0;font-size:14px;color:var(--fg-3)}
 .msg.err{color:var(--red)}
 .list-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:20px;font-family:var(--mono);font-size:12px;color:var(--fg-2)}
-@media (max-width:860px){.post{grid-template-columns:1fr;gap:12px}.post .n{flex-direction:row;align-items:baseline;gap:14px}.post .t{justify-content:flex-start}.posts .post:hover{padding-left:0}.post .go{display:none}}
+@media (max-width:860px){.post{grid-template-columns:1fr;gap:12px}.post .n{flex-direction:row;align-items:baseline;gap:14px}.post .t{justify-content:flex-start}.post .side{align-items:flex-start}.posts .post:hover{padding-left:0}.post .go{display:none}}
 </style>
 </head>
 <body>
@@ -186,9 +191,10 @@ function renderEntry(log, idx){
   a.dataset.tags = JSON.stringify(tags.map(t => t.toLowerCase()));
   a.dataset.id = log.id;
   a.innerHTML =
-    '<span class="n"><b>' + String(idx + 1).padStart(2, '0') + '</b><span>' + fmtDate(d) + '<br>' + escapeHtml(String(log.readTime || '?')) + ' min read<span class="vw" hidden></span></span></span>' +
+    '<span class="n"><b>' + String(idx + 1).padStart(2, '0') + '</b><span>' + fmtDate(d) + '<br>' + escapeHtml(String(log.readTime || '?')) + ' min read</span></span>' +
     '<span><h2>' + escapeHtml(log.title || 'untitled').replace(/\*([^*]+)\*/g, '<em>$1</em>') + '</h2><p>' + escapeHtml(log.excerpt || '') + '</p></span>' +
-    '<span class="t">' + tags.slice(0, 3).map(t => '<span>' + escapeHtml(t) + '</span>').join('') + (tags.length > 3 ? '<span>+' + (tags.length - 3) + '</span>' : '') + '</span>' +
+    '<span class="side"><span class="t">' + tags.slice(0, 3).map(t => '<span>' + escapeHtml(t) + '</span>').join('') + (tags.length > 3 ? '<span>+' + (tags.length - 3) + '</span>' : '') + '</span>' +
+    '<span class="vw" hidden><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1.5 8.2C5.2 2.6 18.6 2.2 22.5 7.8 18.8 13.6 5.4 13.9 1.5 8.2Z"/><circle cx="12" cy="8" r="2.7"/></svg><span class="vn"></span></span></span>' +
     '<span class="go" aria-hidden="true">read ↗</span>';
   return a;
 }
@@ -215,7 +221,8 @@ async function loadViews(){
       const v = el.querySelector('.vw');
       if (!v) return;
       const n = Number(counts[el.dataset.id] || 0);
-      v.innerHTML = '<br>' + n.toLocaleString('en-US') + (n === 1 ? ' view' : ' views');
+      v.querySelector('.vn').textContent = n.toLocaleString('en-US');
+      v.setAttribute('aria-label', n + (n === 1 ? ' view' : ' views'));
       v.hidden = false;
     });
   } catch (e) {}

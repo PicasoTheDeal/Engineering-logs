@@ -9,6 +9,8 @@
 // Storage is Cloudflare D1, bound to this Pages project as `DB`.
 
 const COOKIE = "tsdev";
+// Read-only counts are public so tetstack.dev can show them on its Writing cards.
+const CORS = { "Access-Control-Allow-Origin": "*" };
 const TWO_YEARS = 60 * 60 * 24 * 730;
 const validId = (id) => typeof id === "string" && /^[\w.-]{1,120}$/.test(id) && !id.includes("..");
 const validDevice = (d) => typeof d === "string" && /^[0-9a-f-]{36}$/.test(d);
@@ -55,12 +57,12 @@ export async function onRequest(context) {
       const id = url.searchParams.get("id");
       if (id) {
         if (!validId(id)) return json({ error: "Invalid id" }, 400);
-        return json({ id, views: await countFor(db, id) });
+        return json({ id, views: await countFor(db, id) }, 200, CORS);
       }
       const { results } = await db.prepare("SELECT post_id, COUNT(*) AS n FROM views GROUP BY post_id").all();
       const out = {};
       for (const r of results || []) out[r.post_id] = Number(r.n);
-      return json(out);
+      return json(out, 200, CORS);
     }
 
     if (request.method === "POST") {
