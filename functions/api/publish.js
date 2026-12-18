@@ -160,13 +160,13 @@ export async function onRequest(context) {
     if (request.method === "DELETE") {
       const { secret, id } = await request.json();
       if (!secret || secret !== env.ADMIN_SECRET) {
-        return json({ error: "Access token validation failure." }, 401);
+        return json({ error: "Wrong key" }, 401);
       }
-      if (!id) return json({ error: "Missing node id" }, 400);
-      if (!validId(id)) return json({ error: "Invalid node id", details: "letters, digits, '-', '_' and '.' only" }, 400);
+      if (!id) return json({ error: "Missing ID" }, 400);
+      if (!validId(id)) return json({ error: "Invalid ID" }, 400);
 
       const existing = await getSha(`posts/${id}.json`);
-      if (!existing) return json({ error: `Node "${id}" not found` }, 404);
+      if (!existing) return json({ error: "Not found" }, 404);
 
       await gh(`${GH}/contents/posts/${id}.json`, {
         method: "DELETE",
@@ -199,11 +199,11 @@ export async function onRequest(context) {
       const body = await request.json();
       const { secret, id, title, category, readTime, excerpt, content, images } = body;
 
-      if (!secret || secret !== env.ADMIN_SECRET) return json({ error: "Unauthorized" }, 401);
+      if (!secret || secret !== env.ADMIN_SECRET) return json({ error: "Wrong key" }, 401);
       if (!id || !title || !content) {
-        return json({ error: "Missing required fields", details: "id, title, content required" }, 400);
+        return json({ error: "Missing fields" }, 400);
       }
-      if (!validId(id)) return json({ error: "Invalid node id", details: "letters, digits, '-', '_' and '.' only" }, 400);
+      if (!validId(id)) return json({ error: "Invalid ID" }, 400);
 
       const checked = checkImages(images);
       if (checked.error) return json({ error: "Image rejected", details: checked.error }, 400);
@@ -281,6 +281,6 @@ export async function onRequest(context) {
     return json({ error: "Method not allowed" }, 405);
   } catch (e) {
     console.error("[publish] fault:", e.stack || e);
-    return json({ error: "System fault", details: e.message || String(e) }, 500);
+    return json({ error: "Error", details: e.message || String(e) }, 500);
   }
 }

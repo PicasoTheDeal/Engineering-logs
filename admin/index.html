@@ -5,10 +5,10 @@
 <meta name="theme-color" content="#111111">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Systems Console — Node Writer</title>
+<title>Write — Tetstack</title>
 <script>try{if(localStorage.getItem('tetstack-theme')!=='dark')document.documentElement.classList.add('light')}catch(e){document.documentElement.classList.add('light')}</script>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/tetstack.css?v=7">
+<link rel="stylesheet" href="/assets/tetstack.css?v=8">
 <script src="/assets/vendor/marked.umd.js?v=18.2.1"></script>
 <style>
 html,body{background:var(--bg)}
@@ -23,8 +23,6 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .crumbs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .crumbs .pill span{transition:transform .3s var(--ease)}
 .crumbs a.pill:hover span{transform:translateX(-3px)}
-.prompt{font-family:var(--mono);font-size:11.5px;color:var(--fg-3);letter-spacing:.02em}
-.prompt b{color:var(--fg);font-weight:600}
 .head h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,56px);line-height:1;letter-spacing:-.02em}
 .head h1 em{font-family:var(--scrawl);font-style:normal;font-weight:700;text-decoration:underline wavy currentColor;text-decoration-thickness:.035em;text-underline-offset:.16em;text-decoration-skip-ink:none}
 .head-r{font-family:var(--mono);font-size:12px;color:var(--fg-2)}
@@ -64,12 +62,12 @@ input.bad{border-color:var(--red)}
 #title::placeholder{font-family:var(--serif)}
 
 .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 22px}
-.seg{display:inline-flex;border:1.5px solid var(--fg);border-radius:999px;overflow:hidden}
+.seg{display:inline-flex;border:1.5px solid var(--fg);border-radius:6px;overflow:hidden}
 .seg button{font-family:var(--mono);font-size:11.5px;padding:6px 14px;color:var(--fg-2);transition:background .2s,color .2s}
 .seg button+button{border-left:1.5px solid var(--fg)}
 .seg button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
-.tb{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;border:1.5px solid var(--fg);border-radius:999px;padding:6px 13px;transition:background .25s,color .25s,transform .25s var(--ease)}
-.tb:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
+.tb{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;border:1.5px solid var(--fg);border-radius:6px;padding:6px 13px;transition:background .25s,color .25s,transform .25s var(--ease)}
+.tb:hover{background:var(--fg);color:var(--bg)}
 .bar .counts{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--fg-3)}
 
 .ed{display:grid;grid-template-columns:1fr;gap:14px;padding:0 22px 22px}
@@ -113,14 +111,13 @@ input.bad{border-color:var(--red)}
 .tile.unused{border-style:dashed}
 .tile img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--img-bg);border-bottom:1.5px solid var(--line)}
 .tile .ref{position:absolute;top:7px;left:7px;font-family:var(--mono);font-size:11px;font-weight:600;background:var(--fg);color:var(--bg);border-radius:999px;padding:1px 8px}
-.tile .x{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:1.5px solid var(--fg);font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center}
+.tile .x{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:6px;background:var(--bg);border:1.5px solid var(--fg);font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center}
 .tile .x:hover{background:var(--red);border-color:var(--red);color:var(--bg)}
 .tile .meta{padding:8px 10px 9px;display:flex;flex-direction:column;gap:2px;font-family:var(--mono);font-size:11px;min-width:0}
 .tile .to{color:var(--fg);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile .from{color:var(--fg-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tile .ins{margin-top:6px;align-self:flex-start;font-family:var(--mono);font-size:11px;border:1.5px solid var(--fg);border-radius:999px;padding:2px 10px}
+.tile .ins{margin-top:6px;align-self:flex-start;font-family:var(--mono);font-size:11px;border:1.5px solid var(--fg);border-radius:6px;padding:2px 10px}
 .tile .ins:hover{background:var(--fg);color:var(--bg)}
-.tile .flag{color:var(--fg-3)}
 .empty{border:1.5px dashed var(--line-2);border-radius:10px;padding:22px;text-align:center;font-family:var(--mono);font-size:12px;color:var(--fg-3);line-height:1.7;cursor:pointer;transition:border-color .25s,color .25s}
 .empty:hover{border-color:var(--fg);color:var(--fg-2)}
 
@@ -132,8 +129,8 @@ input.bad{border-color:var(--red)}
 .checks li.ok::before{content:"●";color:var(--fg)}
 .checks li.warn{color:var(--red)}
 .checks li.warn::before{content:"!";font-weight:700;color:var(--red)}
-.btn-pub{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:50px;border-radius:999px;background:var(--fg);color:var(--bg);border:1.5px solid var(--fg);font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transition:transform .25s var(--ease),background .25s,color .25s}
-.btn-pub:hover:not(:disabled){transform:translateY(-2px) rotate(-.6deg)}
+.btn-pub{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:50px;border-radius:6px;background:var(--fg);color:var(--bg);border:1.5px solid var(--fg);font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transition:transform .25s var(--ease),background .25s,color .25s}
+.btn-pub:hover:not(:disabled){transform:translateY(-2px)}
 .btn-pub:disabled{background:transparent;color:var(--fg-3);border-color:var(--line-2);cursor:not-allowed}
 .status{display:none;font-family:var(--mono);font-size:12px;line-height:1.6;border:1.5px solid var(--line-2);border-radius:10px;padding:11px 13px;word-break:break-word}
 .status.visible{display:block}
@@ -142,16 +139,10 @@ input.bad{border-color:var(--red)}
 .status.pending{color:var(--fg-2)}
 .status ul{list-style:none;margin-top:6px;color:var(--fg-2)}
 
-details.payload{border-top:1.5px solid var(--line);padding-top:12px}
-details.payload summary{cursor:pointer;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-2);display:flex;gap:8px}
-details.payload summary::-webkit-details-marker{display:none}
-details.payload summary::before{content:"+";width:10px}
-details.payload[open] summary::before{content:"–"}
-details.payload summary span{margin-left:auto;font-weight:400;letter-spacing:.04em;text-transform:none;color:var(--fg-3)}
-.payload-code{margin-top:10px;font-family:var(--mono);font-size:11px;line-height:1.7;color:var(--fg-2);white-space:pre-wrap;word-break:break-word;background:var(--img-bg);border-radius:8px;padding:12px;max-height:300px;overflow:auto}
-.payload-code .s{color:var(--blue)}.payload-code .n{color:var(--red)}.payload-code .e{color:var(--fg-3);font-style:italic}
 
 .foot{margin-top:56px}
+.crumbs .pill,.hud .key.theme-key{border-radius:6px}
+a.pill:hover{transform:none}
 
 @media (max-width:1100px){
   .grid{grid-template-columns:1fr}
@@ -169,7 +160,7 @@ details.payload summary span{margin-left:auto;font-weight:400;letter-spacing:.04
 <body>
 
 <header class="hud">
-  <a class="brand" href="/" aria-label="Engineering logs"><svg class="logo" viewBox="0 0 120 192" fill="none" stroke-linecap="square" aria-hidden="true"><g class="lg-shadow" stroke="#5e625b" fill="none"><path d="M10.5 9 V114.5 H32.5 V9 Z" stroke-width="3" fill="none"/><path d="M44.5 9 V114.5 H74.5 V9 Z" stroke-width="3" fill="none"/><path d="M104.5 9 V114.5 H112.5 V9 Z" stroke-width="2.4" fill="none"/><path d="M42.6 129.2 C55 128.4 76 128.6 90.8 129.6 L91.2 144 C86 143.8 79 143.6 73.2 144.2 L73.6 185.4 C69 185.6 64 185.8 60.4 185.6 L59.8 144.6 C53 144.2 47 144.4 43.2 143.4 Z" stroke-width="3" fill="none"/></g><g class="lg-ink" stroke="#ecebe2" fill="none"><path d="M30 40 V6 H8 V112 H30 V54" stroke-width="3.2"/><rect x="8" y="105" width="22" height="7" stroke="none" fill="#ecebe2"/><rect x="8" y="6" width="22" height="4" stroke="none" fill="#ecebe2"/><path d="M42 70 V6 H72 V112 H42 V82" stroke-width="3.2"/><rect x="42" y="6" width="30" height="6.5" stroke="none" fill="#ecebe2"/><rect x="42" y="103" width="30" height="9" stroke="none" fill="#ecebe2"/><path d="M102 6 H110 V112 H102 Z" stroke-width="2.6"/><rect x="102" y="106" width="8" height="6" stroke="none" fill="#ecebe2"/><path d="M40.2 126.6 C53 125.6 74 125.9 88.4 127 L88.8 141.4 C83.6 141.1 76.6 140.9 70.8 141.6 L71.2 182.8 C66.6 183 61.6 183.2 58 183 L57.4 142 C50.6 141.6 44.6 141.8 40.8 140.8 Z" stroke-width="2.6" fill="none"/></g><g class="lg-ghost" stroke="#b5bba8" fill="none" opacity=".42"><path d="M34.5 10 H37.5 V107 H34.5 Z" stroke-width="1.4" fill="none"/><path d="M77 10 H97 V106 H77 Z" stroke-width="2.6" fill="none"/><rect x="77" y="96" width="20" height="10" stroke="none" fill="#b5bba8"/></g></svg><span class="chrome-t">TETSTACK</span><span class="brand-sub">/ ADMIN · write</span></a>
+  <a class="brand" href="/" aria-label="Engineering logs"><svg class="logo" viewBox="0 0 120 192" fill="none" stroke-linecap="square" aria-hidden="true"><g class="lg-shadow" stroke="#5e625b" fill="none"><path d="M10.5 9 V114.5 H32.5 V9 Z" stroke-width="3" fill="none"/><path d="M44.5 9 V114.5 H74.5 V9 Z" stroke-width="3" fill="none"/><path d="M104.5 9 V114.5 H112.5 V9 Z" stroke-width="2.4" fill="none"/><path d="M42.6 129.2 C55 128.4 76 128.6 90.8 129.6 L91.2 144 C86 143.8 79 143.6 73.2 144.2 L73.6 185.4 C69 185.6 64 185.8 60.4 185.6 L59.8 144.6 C53 144.2 47 144.4 43.2 143.4 Z" stroke-width="3" fill="none"/></g><g class="lg-ink" stroke="#ecebe2" fill="none"><path d="M30 40 V6 H8 V112 H30 V54" stroke-width="3.2"/><rect x="8" y="105" width="22" height="7" stroke="none" fill="#ecebe2"/><rect x="8" y="6" width="22" height="4" stroke="none" fill="#ecebe2"/><path d="M42 70 V6 H72 V112 H42 V82" stroke-width="3.2"/><rect x="42" y="6" width="30" height="6.5" stroke="none" fill="#ecebe2"/><rect x="42" y="103" width="30" height="9" stroke="none" fill="#ecebe2"/><path d="M102 6 H110 V112 H102 Z" stroke-width="2.6"/><rect x="102" y="106" width="8" height="6" stroke="none" fill="#ecebe2"/><path d="M40.2 126.6 C53 125.6 74 125.9 88.4 127 L88.8 141.4 C83.6 141.1 76.6 140.9 70.8 141.6 L71.2 182.8 C66.6 183 61.6 183.2 58 183 L57.4 142 C50.6 141.6 44.6 141.8 40.8 140.8 Z" stroke-width="2.6" fill="none"/></g><g class="lg-ghost" stroke="#b5bba8" fill="none" opacity=".42"><path d="M34.5 10 H37.5 V107 H34.5 Z" stroke-width="1.4" fill="none"/><path d="M77 10 H97 V106 H77 Z" stroke-width="2.6" fill="none"/><rect x="77" y="96" width="20" height="10" stroke="none" fill="#b5bba8"/></g></svg><span class="chrome-t">TETSTACK</span><span class="brand-sub">/ admin</span></a>
   <div class="hud-r">
     <button class="key theme-key" type="button" id="theme-toggle" aria-pressed="false" aria-label="Switch to light theme"><span class="tk-ico" aria-hidden="true"></span><span class="tk-lbl" id="theme-lbl">LIGHT</span></button>
   </div>
@@ -180,12 +171,11 @@ details.payload summary span{margin-left:auto;font-weight:400;letter-spacing:.04
   <div class="head">
     <div class="head-l">
       <div class="crumbs">
-        <a href="/" class="pill"><span>←</span>All logs</a>
-        <span class="prompt">$ <b>admin --write</b> --publish</span>
+        <a href="/" class="pill"><span>←</span>Logs</a>
       </div>
-      <h1>Publish new <em>log</em></h1>
+      <h1>New <em>post</em></h1>
     </div>
-    <div class="head-r"><a href="/admin/delete.html">purge console →</a></div>
+    <div class="head-r"><a href="/admin/delete.html">Delete →</a></div>
   </div>
 
   <form class="grid" id="write-form" autocomplete="off" onsubmit="commitLogNode(event);">
@@ -193,8 +183,8 @@ details.payload summary span{margin-left:auto;font-weight:400;letter-spacing:.04
     <!-- main column: title, editor, images -->
     <section class="card compose" id="compose" aria-label="Compose">
       <div class="title-f">
-        <label class="lbl" for="title">Article title</label>
-        <input type="text" id="title" name="title" autocomplete="off" placeholder="a clear, specific title">
+        <label class="lbl" for="title">Title</label>
+        <input type="text" id="title" name="title" autocomplete="off" placeholder="Title">
       </div>
 
       <div class="bar">
@@ -203,69 +193,63 @@ details.payload summary span{margin-left:auto;font-weight:400;letter-spacing:.04
           <button type="button" data-view="split" aria-pressed="false" class="only-wide">Split</button>
           <button type="button" data-view="preview" aria-pressed="false">Preview</button>
         </div>
-        <button type="button" class="tb" id="add-img"><span aria-hidden="true">＋</span>Image</button>
+        <button type="button" class="tb" id="add-img"><span aria-hidden="true">＋</span>Images</button>
         <input type="file" id="file-in" accept="image/png,image/jpeg,image/gif,image/webp" multiple hidden>
         <span class="counts" id="content-count">0 chars · 0 lines</span>
       </div>
 
       <div class="ed" id="ed">
-        <textarea id="content" name="content" spellcheck="true" placeholder="markdown — headings, code blocks, lists.&#10;&#10;drop or paste images right here; they land at the cursor as ![](@01)"></textarea>
+        <textarea id="content" name="content" spellcheck="true" placeholder="Markdown"></textarea>
         <div id="preview" class="pv" aria-live="off"></div>
       </div>
 
       <div class="imgs" id="imgs">
         <div class="imgs-h">
           <span class="t">Images</span>
-          <span class="hint" id="imgs-hint">renamed to <code id="name-pattern">post-id-01</code>, <code>-02</code>… and saved in <code id="dir-pattern">assets/images/post-id/</code> on publish. Refer to one with <code>![](@01)</code> or its original file name.</span>
         </div>
         <div class="tiles" id="tiles"></div>
-        <div class="empty" id="empty" role="button" tabindex="0">drop images here, paste them into the editor, or click to pick files</div>
+        <div class="empty" id="empty" role="button" tabindex="0">Drop images here</div>
       </div>
 
-      <div class="drop" aria-hidden="true"><b>Drop images</b><span id="drop-sub">they go in at the cursor and get renamed on publish</span></div>
+      <div class="drop" aria-hidden="true"><b>Drop images</b></div>
     </section>
 
     <!-- side column: settings + publish -->
     <aside class="side" aria-label="Post settings and publish">
       <div class="card">
-        <div class="card-h"><span class="t">Post settings</span></div>
+        <div class="card-h"><span class="t">Settings</span></div>
         <div class="card-b">
           <div class="f">
-            <label for="secret">Auth access key</label>
-            <input type="password" id="secret" name="secret" autocomplete="current-password" spellcheck="false" placeholder="enter operator key">
+            <label for="secret">Key</label>
+            <input type="password" id="secret" name="secret" autocomplete="current-password" spellcheck="false" >
           </div>
           <div class="row">
             <div class="f">
-              <label for="id">Post ID</label>
-              <input type="text" id="id" name="id" autocomplete="off" spellcheck="false" placeholder="e.g. Touch-001">
+              <label for="id">ID</label>
+              <input type="text" id="id" name="id" autocomplete="off" spellcheck="false" placeholder="Touch-001">
             </div>
             <div class="f">
-              <label for="readTime">Read min</label>
+              <label for="readTime">Minutes</label>
               <input type="number" id="readTime" name="readTime" value="5" min="1" max="120">
             </div>
           </div>
           <div class="f">
-            <label for="category">Category tags</label>
-            <input type="text" id="category" name="category" autocomplete="off" placeholder="Kernel, Telemetry, Reverse Engineering">
-            <span class="hint">comma-separated · first tag is the primary</span>
+            <label for="category">Tags</label>
+            <input type="text" id="category" name="category" autocomplete="off" placeholder="Linux, Kernel">
           </div>
           <div class="f">
-            <label for="excerpt">Feed excerpt <span class="c" id="excerpt-count">0 / 200</span></label>
-            <textarea id="excerpt" name="excerpt" rows="3" placeholder="one or two sentences for the feed card"></textarea>
+            <label for="excerpt">Excerpt <span class="c" id="excerpt-count">0 / 200</span></label>
+            <textarea id="excerpt" name="excerpt" rows="3"></textarea>
           </div>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-h"><span class="t">Publish</span><span class="m">POST /api/publish</span></div>
+        <div class="card-h"><span class="t">Publish</span></div>
         <div class="card-b">
           <ul class="checks" id="checks"></ul>
-          <button type="submit" id="publish-btn" class="btn-pub" disabled>Execute push <span aria-hidden="true">→</span></button>
+          <button type="submit" id="publish-btn" class="btn-pub" disabled>Publish</button>
           <div id="status" class="status" role="status" aria-live="polite"></div>
-          <details class="payload">
-            <summary>Live payload <span id="payload-count">0 fields</span></summary>
-            <pre class="payload-code" id="payload-code"></pre>
-          </details>
         </div>
       </div>
     </aside>
@@ -273,7 +257,7 @@ details.payload summary span{margin-left:auto;font-weight:400;letter-spacing:.04
 
   <footer class="foot">
     <span>PicasoTheDeal © 2026</span>
-    <nav aria-label="Footer"><a href="/">All logs</a><a href="https://tetstack.dev">← back to portfolio</a></nav>
+    <nav aria-label="Footer"><a href="/">Logs</a><a href="https://tetstack.dev">Portfolio</a></nav>
   </footer>
 </div>
 
@@ -333,31 +317,6 @@ function gatherPayload(){
   };
 }
 
-function renderPayload(){
-  const p = gatherPayload();
-  const entries = [
-    ['secret',   p.secret ? '[redacted:' + p.secret.length + ' chars]' : ''],
-    ['id',       p.id],
-    ['title',    p.title],
-    ['category', p.category],
-    ['readTime', String(p.readTime), 'n'],
-    ['excerpt',  p.excerpt],
-    ['content',  p.content],
-    ['images',   images.length ? '[' + images.length + ' file' + (images.length > 1 ? 's' : '') + ']' : '', 'n']
-  ];
-  const lines = entries.map(([k, v, kind], i) => {
-    const comma = i < entries.length - 1 ? ',' : '';
-    let val;
-    if (!v) val = '<span class="e">// empty</span>';
-    else if (kind === 'n') val = '<span class="n">' + escapeHtml(v) + '</span>';
-    else val = '<span class="s">"' + escapeHtml(v.length > 80 ? v.slice(0, 80) + '…' : v) + '"</span>';
-    return '  "' + k + '": ' + val + comma;
-  });
-  $('payload-code').innerHTML = '{\n' + lines.join('\n') + '\n}';
-  const filled = entries.filter(e => e[0] === 'readTime' || String(e[1] || '').length).length;
-  $('payload-count').textContent = filled + ' / ' + entries.length + ' fields';
-}
-
 /* ---------- checks + counters ---------- */
 function analyse(){
   const p = gatherPayload();
@@ -377,31 +336,24 @@ function refresh(){
   const ex = p.excerpt.length;
   $('excerpt-count').textContent = ex + ' / 200';
   $('excerpt-count').classList.toggle('over', ex > 200);
-  const lines = p.content ? p.content.split('\n').length : 0;
-  $('content-count').textContent = p.content.length.toLocaleString('en-US') + ' chars · ' + lines + ' lines';
+  $('content-count').textContent = p.content.length.toLocaleString('en-US') + ' chars';
   $('id').classList.toggle('bad', !!p.id && !a.idOk);
 
   const items = [
-    [!!p.secret, 'auth key'],
-    [a.idOk, p.id && !a.idOk ? "post id: letters, digits, - _ . only" : 'post id'],
-    [!!p.title, 'title'],
-    [!!p.excerpt, 'feed excerpt'],
-    [!!p.content, 'body']
+    [!!p.secret, 'Key'],
+    [a.idOk, p.id && !a.idOk ? 'ID: invalid' : 'ID'],
+    [!!p.title, 'Title'],
+    [!!p.excerpt, 'Excerpt'],
+    [!!p.content, 'Body']
   ];
-  let html = items.map(([ok, t]) => '<li class="' + (ok ? 'ok' : (t.startsWith('post id:') ? 'warn' : '')) + '">' + escapeHtml(t) + '</li>').join('');
-  if (images.length) html += '<li class="ok">' + images.length + ' image' + (images.length > 1 ? 's' : '') + ' attached</li>';
-  a.missing.forEach(k => { html += '<li class="warn">' + escapeHtml(k) + ' is in the body but not attached</li>'; });
-  if (a.unused.length) html += '<li>' + a.unused.length + ' image' + (a.unused.length > 1 ? 's' : '') + ' not used in the body (still uploads)</li>';
+  let html = items.map(([ok, t]) => '<li class="' + (ok ? 'ok' : (t === 'ID: invalid' ? 'warn' : '')) + '">' + escapeHtml(t) + '</li>').join('');
+  if (images.length) html += '<li class="ok">' + images.length + ' image' + (images.length > 1 ? 's' : '') + '</li>';
+  a.missing.forEach(k => { html += '<li class="warn">' + escapeHtml(k) + ' missing</li>'; });
+  if (a.unused.length) html += '<li>' + a.unused.length + ' unused</li>';
   $('checks').innerHTML = html;
   $('publish-btn').disabled = !a.ready;
 
-  const id = a.idOk ? p.id : 'post-id';
-  $('name-pattern').textContent = id + '-01';
-  $('dir-pattern').textContent = 'assets/images/' + id + '/';
-  $('drop-sub').textContent = 'they go in at the cursor and become ' + id + '-01, -02… on publish';
-
   renderTiles(a);
-  renderPayload();
   if (view !== 'write') schedulePreview();
 }
 
@@ -416,10 +368,9 @@ function renderTiles(a){
       '<span class="ref">@' + pad(img.ref) + '</span>' +
       '<button type="button" class="x" data-act="remove" aria-label="Remove ' + escapeHtml(img.name) + '">×</button>' +
       '<div class="meta">' +
-        '<span class="to" title="final name (numbering continues if this post already has images)">' + escapeHtml(id + '-' + pad(i + 1) + '.' + img.ext) + '</span>' +
+        '<span class="to">' + escapeHtml(id + '-' + pad(i + 1) + '.' + img.ext) + '</span>' +
         '<span class="from" title="' + escapeHtml(img.name) + '">' + escapeHtml(img.name) + ' · ' + fmtSize(img.file.size) + '</span>' +
-        (unused ? '<span class="flag">not in body yet</span>' : '') +
-        '<button type="button" class="ins" data-act="insert">insert at cursor</button>' +
+        '<button type="button" class="ins" data-act="insert">Insert</button>' +
       '</div></div>';
   }).join('');
 }
@@ -445,16 +396,16 @@ function addFiles(fileList, insert){
   files.sort((x, y) => x.name.localeCompare(y.name, undefined, { numeric: true, sensitivity: 'base' }));
   const added = [], skipped = [];
   files.forEach(f => {
-    if (!TYPES.includes(f.type)) { skipped.push(f.name + ' (png, jpg, gif or webp only)'); return; }
-    if (f.size > MAX_BYTES) { skipped.push(f.name + ' (over 20 MB)'); return; }
-    if (images.some(i => i.name === f.name && i.file.size === f.size)) { skipped.push(f.name + ' (already attached)'); return; }
+    if (!TYPES.includes(f.type)) { skipped.push(f.name + ' (type)'); return; }
+    if (f.size > MAX_BYTES) { skipped.push(f.name + ' (size)'); return; }
+    if (images.some(i => i.name === f.name && i.file.size === f.size)) { skipped.push(f.name + ' (duplicate)'); return; }
     const img = { ref: nextRef++, file: f, name: f.name, type: f.type, url: URL.createObjectURL(f) };
     img.ext = extOf(img);
     images.push(img);
     added.push(img);
   });
   if (insert && added.length) insertAtCursor(added.map(i => '![](@' + pad(i.ref) + ')'));
-  if (skipped.length) setStatus('err', '-', 'skipped: ' + skipped.map(escapeHtml).join(', '));
+  if (skipped.length) setStatus('err', '', 'Skipped: ' + skipped.map(escapeHtml).join(', '));
   refresh();
 }
 
@@ -543,7 +494,7 @@ document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click'
 function setStatus(kind, prefix, msg){
   const el = $('status');
   el.className = 'status visible ' + kind;
-  el.innerHTML = '<b>[' + prefix + ']</b> ' + msg;
+  el.innerHTML = msg;
 }
 
 function readB64(file){
@@ -560,21 +511,20 @@ async function commitLogNode(event){
   const a = analyse();
   const p = a.p;
   if (!a.ready){
-    setStatus('err', '-', a.missing.length ? 'attach the missing images first.' : 'all fields are required.');
+    setStatus('err', '', a.missing.length ? 'Missing images.' : 'Missing fields.');
     return;
   }
   const n = images.length;
-  if (!confirm("Push node '" + p.id + "'" + (n ? ' with ' + n + ' image' + (n > 1 ? 's' : '') : '') + " to the edge manifest? Pipeline will rebuild.")) return;
+  if (!confirm("Publish '" + p.id + "'?")) return;
 
   const btn = $('publish-btn');
   btn.disabled = true;
-  setStatus('pending', '*', n ? 'packing ' + n + ' image' + (n > 1 ? 's' : '') + '…' : 'transmitting packet matrix to Cloudflare edge…');
+  setStatus('pending', '', 'Publishing…');
 
   try {
     const payload = { ...p };
     if (n) {
       payload.images = await Promise.all(images.map(async img => ({ ref: img.ref, name: img.name, type: img.type, data: await readB64(img.file) })));
-      setStatus('pending', '*', 'transmitting packet matrix + ' + n + ' image' + (n > 1 ? 's' : '') + ' to Cloudflare edge…');
     }
     const res = await fetch('/api/publish', {
       method: 'POST',
@@ -586,19 +536,19 @@ async function commitLogNode(event){
 
     if (res.ok){
       const placed = Array.isArray(output.images) ? output.images : [];
-      setStatus('ok', '+', 'node synchronization complete. one commit, pipeline rebuilding.' +
-        (placed.length ? '<ul>' + placed.map(i => '<li>' + escapeHtml(i.ref) + ' ' + escapeHtml(i.from) + ' → ' + escapeHtml(i.file) + '</li>').join('') + '</ul>' : ''));
+      setStatus('ok', '', 'Published.' +
+        (placed.length ? '<ul>' + placed.map(i => '<li>' + escapeHtml(i.from) + ' → ' + escapeHtml(i.file) + '</li>').join('') + '</ul>' : ''));
       $('content').value = '';
       images.forEach(i => URL.revokeObjectURL(i.url));
       images.length = 0;
       nextRef = 1;
       refresh();
     } else {
-      setStatus('err', '-', 'pipeline rejection: ' + escapeHtml(output.error || res.status + ' ' + res.statusText) + (output.details ? ' — ' + escapeHtml(output.details) : ''));
+      setStatus('err', '', 'Failed: ' + escapeHtml(output.error || res.status + ' ' + res.statusText) + (output.details ? ' — ' + escapeHtml(output.details) : ''));
       refresh();
     }
   } catch (e){
-    setStatus('err', '-', 'network execution error. is the Cloudflare function active?');
+    setStatus('err', '', 'Failed: no connection.');
     refresh();
   }
 }
