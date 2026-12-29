@@ -49,18 +49,18 @@
   },
   {
     "id": "zeroshadow-runtime-cfi-tracker",
-    "title": "ZeroShadow: Runtime CFI and Syscall Interception Evasion Mitigation",
-    "category": "Systems Security, Kernel, C++17, EFL",
-    "readTime": "7",
+    "title": "ZeroShadow: Catching Hijacked Programs with ptrace",
+    "category": "Systems Security, Linux, ptrace, C++17, ELF",
+    "readTime": "3",
     "date": "Jul 6, 2026",
-    "excerpt": "A deep dive into building an execution-tracking engine that single-steps active threads, enforces dynamic memory boundaries, and closes TOCTOU windows during syscall interception."
+    "excerpt": "Single-stepping a process to catch code running from the wrong place, and why the signal-blocking protection does not work yet."
   },
   {
     "id": "dsbom-runtime-vfs-tracing",
-    "title": "dSBOM: Non-Invasive Runtime Software Bills of Materials via Kernel VFS Tracing",
-    "category": "Systems Security, C++20, Linux Kernel, VFS, CycloneDX",
-    "readTime": "7",
+    "title": "dSBOM: Runtime Software Bills of Materials with ptrace",
+    "category": "Systems Security, C++20, Linux, ptrace, CycloneDX",
+    "readTime": "3",
     "date": "Jul 6, 2026",
-    "excerpt": "How the dSBOM-engine intercepts process hierarchies using ptrace(2) and the Linux kernel virtual filesystem (VFS) to generate zero-overhead, injection-free software bills of materials."
+    "excerpt": "How dSBOM-engine watches a program with ptrace(2) and /proc/[pid]/maps to list the libraries it really loads, without injecting code into it."
   }
 ]

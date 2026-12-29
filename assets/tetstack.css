@@ -106,13 +106,7 @@ img{display:block;max-width:100%}
 .fo::after{content:"";position:absolute;inset:0;background:var(--fg);-webkit-mask:url(/assets/face-ink.png) 92% 56%/150% auto no-repeat;mask:url(/assets/face-ink.png) 92% 56%/150% auto no-repeat}
 
 /* desk + sheet */
-.ticker{height:38px;overflow:hidden;display:flex;align-items:center;color:#efe5cf;font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.02em;white-space:pre;-webkit-font-smoothing:subpixel-antialiased}
-.ticker-track{display:flex;flex:none;animation:tick 40s linear infinite;will-change:transform;backface-visibility:hidden}
-.ticker-track span{padding-right:0}
-.ticker b{color:#efe5cf;font-weight:600;font-size:14px;padding:0 .35em}
-@keyframes tick{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
-@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
-.sheet{position:relative;isolation:isolate;min-height:calc(100vh - 38px - var(--frame));margin:0 var(--frame) var(--frame);background:var(--bg);border-radius:clamp(14px,2vw,30px);overflow:clip;transition:background .5s var(--ease),color .5s var(--ease)}
+.sheet{position:relative;isolation:isolate;min-height:calc(100vh - 2*var(--frame));margin:var(--frame);background:var(--bg);border-radius:clamp(14px,2vw,30px);overflow:clip;transition:background .5s var(--ease),color .5s var(--ease)}
 .sheet::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--paper);background-size:220px 220px}
 
 /* nav pill */
