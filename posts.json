@@ -1,11 +1,27 @@
 [
   {
+    "id": "htb-interpreter",
+    "title": "HTB Interpreter: Mirth Connect RCE to root",
+    "category": "HTB, Penetration Testing, Write-ups, Linux",
+    "readTime": "8",
+    "date": "Dec 29, 2026",
+    "excerpt": "Mirth Connect unauth RCE (CVE-2023-43208), a PBKDF2 hash crack, and an f-string eval() for root on this retired Linux machine."
+  },
+  {
+    "id": "htb-pterodactyl",
+    "title": "HTB Pterodactyl: Panel RCE to UDisks root",
+    "category": "HTB, Penetration Testing, Write-ups, Linux",
+    "readTime": "7",
+    "date": "Dec 29, 2026",
+    "excerpt": "Pterodactyl Panel RCE (CVE-2025-49132), then Polkit and UDisks2 CVEs for root on this retired Linux machine."
+  },
+  {
     "id": "Touch-HTB",
     "title": "HTB Touch lab write up",
     "category": "HTB, Penetration Testing, Labs, Write-ups",
     "readTime": "10",
     "date": "Dec 18, 2026",
-    "excerpt": "A step by step write up of the HTB Touch write up."
+    "excerpt": "Sealed until the machine retires — Touch is still active on Hack The Box."
   },
   {
     "id": "AndroidStudio-001",

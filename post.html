@@ -97,6 +97,13 @@
 .sign .sig{display:block;width:150px;aspect-ratio:617/200;background:var(--fg);-webkit-mask:url(/assets/sig-mark.png) left center/contain no-repeat;mask:url(/assets/sig-mark.png) left center/contain no-repeat}
 .sign .mono{display:block;margin-top:6px}
 @media (max-width:1000px){.content-grid{grid-template-columns:minmax(0,1fr)}.post-side{position:static;order:-1;gap:18px}.toc{display:none}}
+.capsule{border:2px solid var(--fg);border-radius:12px;padding:clamp(28px,5vw,56px);text-align:center;background:var(--ghost)}
+.capsule-tag{font-family:var(--mono);font-size:12px;letter-spacing:.3em;color:var(--fg-2);margin-bottom:18px}
+.capsule-lead{font-size:16px;line-height:1.6;max-width:52ch;margin:0 auto 26px;color:var(--fg-2)}
+.capsule-count{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:8px 0 22px}
+.capsule-count span{display:flex;flex-direction:column;min-width:62px;font-family:var(--display);font-size:clamp(32px,6vw,44px);font-weight:600;color:var(--fg);line-height:1}
+.capsule-count i{font-family:var(--mono);font-style:normal;font-size:10.5px;font-weight:400;color:var(--fg-3);margin-top:9px;letter-spacing:.12em;text-transform:uppercase}
+.capsule-sub{font-family:var(--mono);font-size:12.5px;color:var(--fg-3)}
 @media (max-width:640px){#post-content{font-size:17px}}
 </style>
 </head>
@@ -180,6 +187,27 @@ function titleHTML(t){
   if (i < 6 || s.length > 48) return escapeHtml(s);
   return escapeHtml(s.slice(0, i + 1)) + '<em>' + escapeHtml(s.slice(i + 1)) + '</em>';
 }
+function pad(n){ return String(n).padStart(2,'0'); }
+function renderSealed(log, el){
+  document.getElementById('sign').hidden = true;
+  const until = Date.parse(log.sealedUntil);
+  const name = escapeHtml(String(log.title || 'this machine').replace(/\*/g,''));
+  const when = isFinite(until) ? ', around ' + new Date(until).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}) : '';
+  el.innerHTML = '<div class="capsule">'
+    + '<div class="capsule-tag">WRITE-UP SEALED</div>'
+    + '<p class="capsule-lead">This box is still active on Hack The Box. Posting a solution before it retires breaks HTB\'s rules, so the write-up stays locked in here until then.</p>'
+    + '<div class="capsule-count" id="cap-count">\u2014</div>'
+    + '<p class="capsule-sub">unsealing when ' + name + ' retires' + when + '.</p></div>';
+  const c = document.getElementById('cap-count');
+  if (!isFinite(until)) { c.textContent = 'retiring soon'; return; }
+  (function tick(){
+    const d = until - Date.now();
+    if (d <= 0) { c.textContent = 'retired \u2014 unlocking soon'; return; }
+    const day = Math.floor(d/864e5), h = Math.floor(d%864e5/36e5), m = Math.floor(d%36e5/6e4), sec = Math.floor(d%6e4/1e3);
+    c.innerHTML = '<span>'+day+'<i>days</i></span><span>'+pad(h)+'<i>hrs</i></span><span>'+pad(m)+'<i>min</i></span><span>'+pad(sec)+'<i>sec</i></span>';
+    setTimeout(tick, 1000);
+  })();
+}
 let tocLinks = [];
 function buildTOC(root){
   const headings = root.querySelectorAll('h2, h3');
@@ -254,6 +282,7 @@ async function loadActiveLog(refresh){
   document.getElementById('log-meta').innerHTML = buildMeta(log);
   countView(id);
   const contentEl = document.getElementById('post-content');
+  if (log.sealed) { renderSealed(log, contentEl); refresh(); return; }
   if (window.marked && typeof marked.parse === 'function') {
     contentEl.innerHTML = marked.parse(log.content || '');
   } else {
