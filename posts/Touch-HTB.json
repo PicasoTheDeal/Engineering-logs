@@ -4,8 +4,7 @@
   "category": "HTB, Penetration Testing, Labs, Write-ups",
   "readTime": "10",
   "date": "Dec 18, 2026",
-  "excerpt": "Sealed until the machine retires — Touch is still active on Hack The Box.",
+  "excerpt": "Locked until the machine retires — Touch is still active on Hack The Box.",
   "sealed": true,
-  "sealedUntil": "2027-01-03T19:00:00Z",
-  "content": "This write-up is sealed. Touch is still an active Hack The Box machine, and publishing a solution before it retires breaks HTB's rules, so it stays closed until then."
+  "content": "This write-up is locked. Touch is still an active Hack The Box machine, and posting a solution before it retires breaks HTB's rules, so it stays locked until then."
 }
